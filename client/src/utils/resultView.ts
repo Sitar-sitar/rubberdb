@@ -97,3 +97,10 @@ export function buildSetId(args: {
     args;
   return `${handedness}-${foreId}-${backId}-${foreRole}-${backRole}-${level}-${budget}`;
 }
+
+/** 利き手に応じた構えの案内文。 */
+export function handGuidance(handedness: Handedness): string {
+  return handedness === "right"
+    ? "右利きのため、構えたときに右手のフォアと左側で支えるバックを意識して案内します。"
+    : "左利きのため、構えたときに左手のフォアと右側で支えるバックを意識して案内します。";
+}

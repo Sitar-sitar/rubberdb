@@ -6,6 +6,9 @@ import type { SavedSet } from "@/types/favorites";
 
 export type PinnedSet = { foreId: string; backId: string };
 
+/** 画面に出す 2 枚。pinned は保存セットの再確認中であることを表す。 */
+export type DisplayedSet = { fore: Rubber; back: Rubber; pinned: boolean };
+
 /** カタログに無い ID を指す保存データを取り除く。ラバー ID の重複は先勝ちで 1 件にする。 */
 export function pruneFavorites(
   rubberIds: string[],
@@ -28,7 +31,7 @@ export function resolveDisplayedSet(
   suggestion: { fore: Rubber; back: Rubber } | null,
   pinnedSet: PinnedSet | null,
   catalog: Rubber[]
-): { fore: Rubber; back: Rubber; pinned: boolean } | null {
+): DisplayedSet | null {
   if (pinnedSet) {
     const fore = catalog.find(rubber => rubber.id === pinnedSet.foreId);
     const back = catalog.find(rubber => rubber.id === pinnedSet.backId);
