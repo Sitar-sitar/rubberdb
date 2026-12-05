@@ -16,7 +16,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import {
   chinaGuideRubberIds,
   rubbers,
@@ -27,14 +27,9 @@ import DiscontinuedNotice from "@/components/DiscontinuedNotice";
 import MiniMeter from "@/components/MiniMeter";
 import RubberCatalog from "@/components/RubberCatalog";
 import RubberDetailModal from "@/components/RubberDetailModal";
+import { useFavorites } from "@/hooks/useFavorites";
 import { useDiagnosis } from "@/hooks/useDiagnosis";
 import { brandTint } from "@/lib/brands";
-import {
-  loadFavoriteRubberIds,
-  loadFavoriteSets,
-  saveFavoriteRubberIds,
-  saveFavoriteSets,
-} from "@/lib/favoritesStorage";
 import type {
   Budget,
   Handedness,
@@ -51,7 +46,9 @@ import {
   setPriceHeadline,
   setPriceNote,
 } from "@/utils/price";
-import { pruneFavorites, resolveDisplayedSet } from "@/utils/favorites";
+import { resolveDisplayedSet } from "@/utils/favorites";
+import { scrollToId } from "@/utils/scroll";
+import { compareRubbers } from "@/utils/sort";
 import {
   buildComparisonPanels,
   buildResultSummary,
@@ -72,14 +69,6 @@ import {
 } from "@/utils/roles";
 
 const catalogIds = new Set(rubbers.map(rubber => rubber.id));
-/** カタログに無い ID を指す保存データは読み込み時に取り除く（修正設計書 2026-10-01 BUG-03）。 */
-function loadPrunedFavorites() {
-  return pruneFavorites(
-    loadFavoriteRubberIds(),
-    loadFavoriteSets(),
-    catalogIds
-  );
-}
 
 export default function Home() {
   const [diagnosis, dispatch] = useDiagnosis();
@@ -99,12 +88,9 @@ export default function Home() {
     rubber: Rubber;
     context: DetailContext;
   } | null>(null);
-  const [favoriteRubberIds, setFavoriteRubberIds] = useState<string[]>(
-    () => loadPrunedFavorites().rubberIds
-  );
-  const [favoriteSets, setFavoriteSets] = useState<SavedSet[]>(
-    () => loadPrunedFavorites().sets
-  );
+  const favorites = useFavorites(catalogIds);
+  const favoriteRubberIds = favorites.rubberIds;
+  const favoriteSets = favorites.sets;
   const beginnerChinaGuide = useMemo(
     () =>
       rubbers.filter(
@@ -133,12 +119,7 @@ export default function Home() {
       .filter(rubber =>
         `${rubber.brand} ${rubber.name}`.toLowerCase().includes(query)
       )
-      .sort(
-        (a, b) =>
-          a.brand.localeCompare(b.brand, "ja") ||
-          a.name.localeCompare(b.name, "ja") ||
-          (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
-      );
+      .sort(compareRubbers);
   }, [fixedQuery]);
   const fixedOptions =
     fixedRubber && !fixedMatches.some(r => r.id === fixedRubber.id)
@@ -202,55 +183,27 @@ export default function Home() {
   const favoriteRubbers = rubbers.filter(rubber =>
     favoriteRubberIds.includes(rubber.id)
   );
-  useEffect(() => {
-    saveFavoriteRubberIds(favoriteRubberIds);
-  }, [favoriteRubberIds]);
-  useEffect(() => {
-    saveFavoriteSets(favoriteSets);
-  }, [favoriteSets]);
   const reset = () => dispatch({ type: "reset" });
   const changeMode = (next: DiagnosisMode) =>
     dispatch({ type: "changeMode", mode: next });
-  const toggleFavoriteRubber = (id: string) =>
-    setFavoriteRubberIds(current =>
-      current.includes(id)
-        ? current.filter(item => item !== id)
-        : [id, ...current]
-    );
+  const toggleFavoriteRubber = favorites.toggleRubber;
   const toggleCurrentSet = () => {
     if (!fore || !back || !currentSetId) return;
-    setFavoriteSets(current =>
-      current.some(saved => saved.id === currentSetId)
-        ? current.filter(saved => saved.id !== currentSetId)
-        : [
-            {
-              id: currentSetId,
-              foreId: fore.id,
-              backId: back.id,
-              handedness,
-              foreRole,
-              backRole,
-              level,
-              budget,
-              createdAt: new Date().toISOString(),
-            },
-            ...current,
-          ]
-    );
+    favorites.toggleSet({
+      id: currentSetId,
+      foreId: fore.id,
+      backId: back.id,
+      handedness,
+      foreRole,
+      backRole,
+      level,
+      budget,
+      createdAt: new Date().toISOString(),
+    });
   };
   const restoreSet = (saved: SavedSet) => {
     dispatch({ type: "restoreSet", saved });
-    window.setTimeout(
-      () =>
-        document.getElementById("result")?.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-            .matches
-            ? "auto"
-            : "smooth",
-          block: "start",
-        }),
-      0
-    );
+    window.setTimeout(() => scrollToId("result"), 0);
   };
 
   return (
@@ -935,11 +888,7 @@ export default function Home() {
                 <FavoriteSets
                   saved={favoriteSets}
                   onRestore={restoreSet}
-                  onRemove={id =>
-                    setFavoriteSets(current =>
-                      current.filter(item => item.id !== id)
-                    )
-                  }
+                  onRemove={favorites.removeSet}
                 />
                 <FavoriteRubbers
                   rubbers={favoriteRubbers}
