@@ -3,7 +3,7 @@
  * 予算判定では `price: null`（オープン価格）にダミー価格を割り当てない（修正設計書 APP-02）。
  */
 import type { Rubber } from "@/lib/rubberData";
-import type { Budget, Level, Role } from "@/types/favorites";
+import type { Budget, Level, Role, Side } from "@/types/favorites";
 
 /** 片面あたりの上限価格。null は「こだわらない」。 */
 export const BUDGET_LIMITS: Record<Budget, number | null> = {
@@ -62,7 +62,6 @@ export type SetConditions = {
 };
 
 export type DiagnosisMode = "both" | "fixedFore" | "fixedBack";
-export type Side = "fore" | "back";
 
 type ValidFixedSuggestion = ExcludedCounts & {
   fixedSide: Side;

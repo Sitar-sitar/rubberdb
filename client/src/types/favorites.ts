@@ -4,6 +4,8 @@ export type Handedness = "right" | "left";
 export type Role = "spin" | "counter" | "control";
 export type Level = "beginner" | "middle";
 export type Budget = "easy" | "standard" | "free";
+/** ラバーを貼る面。フォア＝fore、バック＝back。 */
+export type Side = "fore" | "back";
 
 export type SavedSet = {
   id: string;
