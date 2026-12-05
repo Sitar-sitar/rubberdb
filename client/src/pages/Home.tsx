@@ -27,6 +27,7 @@ import DiscontinuedNotice from "@/components/DiscontinuedNotice";
 import MiniMeter from "@/components/MiniMeter";
 import RubberCatalog from "@/components/RubberCatalog";
 import RubberDetailModal from "@/components/RubberDetailModal";
+import { useDiagnosis } from "@/hooks/useDiagnosis";
 import { brandTint } from "@/lib/brands";
 import {
   loadFavoriteRubberIds,
@@ -50,11 +51,13 @@ import {
   setPriceHeadline,
   setPriceNote,
 } from "@/utils/price";
+import { pruneFavorites, resolveDisplayedSet } from "@/utils/favorites";
 import {
-  pruneFavorites,
-  resolveDisplayedSet,
-  type PinnedSet,
-} from "@/utils/favorites";
+  buildComparisonPanels,
+  buildResultSummary,
+  buildSetId,
+  sideLabel,
+} from "@/utils/resultView";
 import {
   sideScore,
   suggestSet,
@@ -79,15 +82,19 @@ function loadPrunedFavorites() {
 }
 
 export default function Home() {
-  const [handedness, setHandedness] = useState<Handedness>("right");
-  const [foreRole, setForeRole] = useState<Role>("spin");
-  const [backRole, setBackRole] = useState<Role>("control");
-  const [level, setLevel] = useState<Level>("beginner");
-  const [budget, setBudget] = useState<Budget>("standard");
-  const [mode, setMode] = useState<DiagnosisMode>("both");
-  const [fixedRubberId, setFixedRubberId] = useState<string | null>(null);
-  const [fixedQuery, setFixedQuery] = useState("");
-  const [showAlternatives, setShowAlternatives] = useState(false);
+  const [diagnosis, dispatch] = useDiagnosis();
+  const {
+    handedness,
+    foreRole,
+    backRole,
+    level,
+    budget,
+    mode,
+    fixedRubberId,
+    fixedQuery,
+    showAlternatives,
+    pinnedSet,
+  } = diagnosis;
   const [detail, setDetail] = useState<{
     rubber: Rubber;
     context: DetailContext;
@@ -95,7 +102,6 @@ export default function Home() {
   const [favoriteRubberIds, setFavoriteRubberIds] = useState<string[]>(
     () => loadPrunedFavorites().rubberIds
   );
-  const [pinnedSet, setPinnedSet] = useState<PinnedSet | null>(null);
   const [favoriteSets, setFavoriteSets] = useState<SavedSet[]>(
     () => loadPrunedFavorites().sets
   );
@@ -118,8 +124,8 @@ export default function Home() {
     []
   );
   const fixedSide: Side = mode === "fixedBack" ? "back" : "fore";
-  const fixedSideLabel = fixedSide === "fore" ? "フォア" : "バック";
-  const oppositeSideLabel = fixedSide === "fore" ? "バック" : "フォア";
+  const fixedSideLabel = sideLabel(fixedSide);
+  const oppositeSideLabel = sideLabel(fixedSide === "fore" ? "back" : "fore");
   const fixedRubber = rubbers.find(rubber => rubber.id === fixedRubberId);
   const fixedMatches = useMemo(() => {
     const query = fixedQuery.trim().toLowerCase();
@@ -159,46 +165,19 @@ export default function Home() {
   );
   const fore = displayedSet?.fore ?? null;
   const back = displayedSet?.back ?? null;
-  const comparisonPanels =
-    suggestion.status !== "ready" || displayedSet?.pinned
-      ? []
-      : "recommendedSide" in suggestion
-        ? [
-            {
-              side: suggestion.recommendedSide,
-              selected: suggestion[suggestion.recommendedSide],
-              alternatives: suggestion.recommendedAlternatives,
-              tieCount: suggestion.recommendedTopTieCount,
-            },
-          ]
-        : [
-            {
-              side: "fore" as const,
-              selected: suggestion.fore,
-              alternatives: suggestion.foreAlternatives,
-              tieCount: suggestion.foreTopTieCount,
-            },
-            {
-              side: "back" as const,
-              selected: suggestion.back,
-              alternatives: suggestion.backAlternatives,
-              tieCount: suggestion.backTopTieCount,
-            },
-          ];
+  const comparisonPanels = buildComparisonPanels(
+    suggestion,
+    displayedSet?.pinned === true
+  );
   const hasComparisons = comparisonPanels.some(
     panel => panel.alternatives.length > 0
   );
-  const resultSummary = displayedSet?.pinned
-    ? `保存した組み合わせ：フォア ${fore?.name}、バック ${back?.name}`
-    : suggestion.status === "ready"
-      ? `フォア ${suggestion.fore.name}、バック ${suggestion.back.name}${mode === "both" ? "をおすすめします" : `。${fixedSideLabel}は指定品、${oppositeSideLabel}をおすすめします`}`
-      : suggestion.status === "awaitingSelection"
-        ? `${fixedSideLabel}に使うラバーを選ぶと、${oppositeSideLabel}のおすすめを表示します`
-        : suggestion.status === "invalidFixed"
-          ? "指定したラバーが見つかりません。ラバーを選び直してください"
-          : mode === "both"
-            ? "条件に合う製品が2枚そろいません"
-            : `${oppositeSideLabel}の条件に合うラバーがありません`;
+  const resultSummary = buildResultSummary({
+    suggestion,
+    mode,
+    fixedSide,
+    pinned: displayedSet?.pinned ? displayedSet : null,
+  });
   const setPrice = useMemo(
     () => (fore && back ? calcSetPrice([fore, back]) : null),
     [back, fore]
@@ -209,7 +188,15 @@ export default function Home() {
       : "左利きのため、構えたときに左手のフォアと右側で支えるバックを意識して案内します。";
   const currentSetId =
     fore && back
-      ? `${handedness}-${fore.id}-${back.id}-${foreRole}-${backRole}-${level}-${budget}`
+      ? buildSetId({
+          handedness,
+          foreId: fore.id,
+          backId: back.id,
+          foreRole,
+          backRole,
+          level,
+          budget,
+        })
       : null;
   const currentSetSaved = favoriteSets.some(saved => saved.id === currentSetId);
   const favoriteRubbers = rubbers.filter(rubber =>
@@ -221,26 +208,9 @@ export default function Home() {
   useEffect(() => {
     saveFavoriteSets(favoriteSets);
   }, [favoriteSets]);
-  const reset = () => {
-    setMode("both");
-    setFixedRubberId(null);
-    setFixedQuery("");
-    setHandedness("right");
-    setForeRole("spin");
-    setBackRole("control");
-    setLevel("beginner");
-    setBudget("standard");
-    setShowAlternatives(false);
-    setPinnedSet(null);
-  };
-  const changeMode = (next: DiagnosisMode) => {
-    if (next === mode) return;
-    if (next === "both" || mode === "both") setFixedRubberId(null);
-    setMode(next);
-    setFixedQuery("");
-    setPinnedSet(null);
-    setShowAlternatives(false);
-  };
+  const reset = () => dispatch({ type: "reset" });
+  const changeMode = (next: DiagnosisMode) =>
+    dispatch({ type: "changeMode", mode: next });
   const toggleFavoriteRubber = (id: string) =>
     setFavoriteRubberIds(current =>
       current.includes(id)
@@ -269,16 +239,7 @@ export default function Home() {
     );
   };
   const restoreSet = (saved: SavedSet) => {
-    setMode("both");
-    setFixedRubberId(null);
-    setFixedQuery("");
-    setHandedness(saved.handedness);
-    setForeRole(saved.foreRole);
-    setBackRole(saved.backRole);
-    setLevel(saved.level);
-    setBudget(saved.budget);
-    setShowAlternatives(false);
-    setPinnedSet({ foreId: saved.foreId, backId: saved.backId });
+    dispatch({ type: "restoreSet", saved });
     window.setTimeout(
       () =>
         document.getElementById("result")?.scrollIntoView({
@@ -400,7 +361,12 @@ export default function Home() {
                     id="fixed-rubber-search"
                     type="search"
                     value={fixedQuery}
-                    onChange={event => setFixedQuery(event.target.value)}
+                    onChange={event =>
+                      dispatch({
+                        type: "setFixedQuery",
+                        query: event.target.value,
+                      })
+                    }
                     placeholder="商品名・ブランド"
                     className="mt-2 w-full min-w-0 border border-[#cbd7e0] p-3 text-sm"
                   />
@@ -417,7 +383,9 @@ export default function Home() {
                       一致するラバーがありません。{" "}
                       <button
                         type="button"
-                        onClick={() => setFixedQuery("")}
+                        onClick={() =>
+                          dispatch({ type: "setFixedQuery", query: "" })
+                        }
                         className="underline"
                       >
                         検索条件を消す
@@ -435,11 +403,12 @@ export default function Home() {
                   <select
                     id="fixed-rubber-select"
                     value={fixedRubberId ?? ""}
-                    onChange={event => {
-                      setFixedRubberId(event.target.value || null);
-                      setPinnedSet(null);
-                      setShowAlternatives(false);
-                    }}
+                    onChange={event =>
+                      dispatch({
+                        type: "setFixedRubber",
+                        rubberId: event.target.value || null,
+                      })
+                    }
                     className="mt-2 w-full min-w-0 border border-[#cbd7e0] bg-white p-3 text-sm"
                   >
                     <option value="">ラバーを選択してください</option>
@@ -489,13 +458,17 @@ export default function Home() {
               <div className="mt-5 grid grid-cols-2 gap-2">
                 <SelectPill
                   active={handedness === "right"}
-                  onClick={() => setHandedness("right")}
+                  onClick={() =>
+                    dispatch({ type: "setHandedness", handedness: "right" })
+                  }
                   title="右利き"
                   icon={<Hand size={17} />}
                 />
                 <SelectPill
                   active={handedness === "left"}
-                  onClick={() => setHandedness("left")}
+                  onClick={() =>
+                    dispatch({ type: "setHandedness", handedness: "left" })
+                  }
                   title="左利き"
                   icon={<Hand size={17} className="-scale-x-100" />}
                 />
@@ -513,11 +486,9 @@ export default function Home() {
               <RoleGrid
                 options={foreOptions}
                 value={foreRole}
-                onChange={value => {
-                  setForeRole(value);
-                  setShowAlternatives(false);
-                  setPinnedSet(null);
-                }}
+                onChange={value =>
+                  dispatch({ type: "setRole", side: "fore", role: value })
+                }
               />
             </QuestionPanel>
             <QuestionPanel
@@ -532,11 +503,9 @@ export default function Home() {
               <RoleGrid
                 options={backOptions}
                 value={backRole}
-                onChange={value => {
-                  setBackRole(value);
-                  setShowAlternatives(false);
-                  setPinnedSet(null);
-                }}
+                onChange={value =>
+                  dispatch({ type: "setRole", side: "back", role: value })
+                }
               />
             </QuestionPanel>
           </div>
@@ -544,20 +513,14 @@ export default function Home() {
             <ChoiceGroup label="卓球の経験">
               <ChoiceButton
                 active={level === "beginner"}
-                onClick={() => {
-                  setLevel("beginner");
-                  setPinnedSet(null);
-                  setShowAlternatives(false);
-                }}
+                onClick={() =>
+                  dispatch({ type: "setLevel", level: "beginner" })
+                }
                 title="はじめて〜基礎練習中"
               />
               <ChoiceButton
                 active={level === "middle"}
-                onClick={() => {
-                  setLevel("middle");
-                  setPinnedSet(null);
-                  setShowAlternatives(false);
-                }}
+                onClick={() => dispatch({ type: "setLevel", level: "middle" })}
                 title="試合に少し慣れてきた"
               />
             </ChoiceGroup>
@@ -573,29 +536,19 @@ export default function Home() {
             >
               <ChoiceButton
                 active={budget === "easy"}
-                onClick={() => {
-                  setBudget("easy");
-                  setPinnedSet(null);
-                  setShowAlternatives(false);
-                }}
+                onClick={() => dispatch({ type: "setBudget", budget: "easy" })}
                 title="6,000円まで"
               />
               <ChoiceButton
                 active={budget === "standard"}
-                onClick={() => {
-                  setBudget("standard");
-                  setPinnedSet(null);
-                  setShowAlternatives(false);
-                }}
+                onClick={() =>
+                  dispatch({ type: "setBudget", budget: "standard" })
+                }
                 title="8,000円まで"
               />
               <ChoiceButton
                 active={budget === "free"}
-                onClick={() => {
-                  setBudget("free");
-                  setPinnedSet(null);
-                  setShowAlternatives(false);
-                }}
+                onClick={() => dispatch({ type: "setBudget", budget: "free" })}
                 title="こだわらない"
               />
             </ChoiceGroup>
@@ -659,7 +612,7 @@ export default function Home() {
                     <p className="mt-4 max-w-2xl border-l-4 border-[#1768db] bg-white px-4 py-3 text-xs font-bold leading-6 text-[#365c82]">
                       保存した組み合わせを表示しています。診断方法は両面おすすめに戻ります。{" "}
                       <button
-                        onClick={() => setPinnedSet(null)}
+                        onClick={() => dispatch({ type: "clearPinned" })}
                         className="text-[#1768db] underline underline-offset-4"
                         type="button"
                       >
@@ -823,7 +776,7 @@ export default function Home() {
                 <>
                   <div className="mt-8 text-center">
                     <button
-                      onClick={() => setShowAlternatives(value => !value)}
+                      onClick={() => dispatch({ type: "toggleAlternatives" })}
                       aria-expanded={showAlternatives}
                       aria-controls="set-alternatives"
                       className="inline-flex items-center gap-2 border border-[#082a59] bg-white px-5 py-3 text-xs font-black text-[#082a59] transition hover:bg-[#082a59] hover:text-white"
