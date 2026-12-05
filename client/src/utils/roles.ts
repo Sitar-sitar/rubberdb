@@ -2,9 +2,7 @@
  * 診断の役割選択肢とラベル（純粋関数）。
  * フォアとバックで同じ role でもラベルが違うため、必ず面を指定して引く（修正設計書 2026-10-01 BUG-01）。
  */
-import type { Role } from "@/types/favorites";
-
-export type Side = "fore" | "back";
+import type { Role, Side } from "@/types/favorites";
 
 export type RoleOption = {
   id: Role;

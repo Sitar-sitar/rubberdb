@@ -3,7 +3,7 @@
  * 予算判定では `price: null`（オープン価格）にダミー価格を割り当てない（修正設計書 APP-02）。
  */
 import type { Rubber } from "@/lib/rubberData";
-import type { Budget, Level, Role } from "@/types/favorites";
+import type { Budget, Level, Role, Side } from "@/types/favorites";
 
 /** 片面あたりの上限価格。null は「こだわらない」。 */
 export const BUDGET_LIMITS: Record<Budget, number | null> = {
@@ -62,7 +62,6 @@ export type SetConditions = {
 };
 
 export type DiagnosisMode = "both" | "fixedFore" | "fixedBack";
-export type Side = "fore" | "back";
 
 type ValidFixedSuggestion = ExcludedCounts & {
   fixedSide: Side;
@@ -146,6 +145,19 @@ export function comparisonAlternatives(
   return alternatives;
 }
 
+/** 先頭候補と同じ得点の件数。得点は 1 回ずつだけ計算する。 */
+function topTieCount(ranked: Rubber[], role: Role, level: Level): number {
+  const top = sideScore(ranked[0], role, level);
+  return ranked.filter(rubber => sideScore(rubber, role, level) === top).length;
+}
+
+/** 予算を指定したとき、価格不明で除外される（廃番を除いた）製品数。 */
+function countUnknownPriceExcluded(available: Rubber[], budget: Budget) {
+  return BUDGET_LIMITS[budget] === null
+    ? 0
+    : available.filter(rubber => rubber.price === null).length;
+}
+
 export function suggestSet(
   catalog: Rubber[],
   conditions: SetConditions
@@ -153,10 +165,10 @@ export function suggestSet(
   const { foreRole, backRole, level, budget } = conditions;
   const available = catalog.filter(rubber => rubber.discontinued !== true);
   const candidates = available.filter(rubber => withinBudget(rubber, budget));
-  const excludedUnknownPriceCount =
-    BUDGET_LIMITS[budget] === null
-      ? 0
-      : available.filter(rubber => rubber.price === null).length;
+  const excludedUnknownPriceCount = countUnknownPriceExcluded(
+    available,
+    budget
+  );
   const excludedDiscontinuedCount = catalog.length - available.length;
   const counts = { excludedUnknownPriceCount, excludedDiscontinuedCount };
   if (candidates.length < 2) {
@@ -194,14 +206,8 @@ export function suggestSet(
       level,
       selectedIds
     ),
-    foreTopTieCount: foreList.filter(
-      rubber =>
-        sideScore(rubber, foreRole, level) === sideScore(fore, foreRole, level)
-    ).length,
-    backTopTieCount: backList.filter(
-      rubber =>
-        sideScore(rubber, backRole, level) === sideScore(back, backRole, level)
-    ).length,
+    foreTopTieCount: topTieCount(foreList, foreRole, level),
+    backTopTieCount: topTieCount(backList, backRole, level),
   };
 }
 
@@ -232,10 +238,7 @@ export function suggestOppositeSide(
     fixedOverBudget:
       limit !== null && fixedRubber.price !== null && fixedRubber.price > limit,
     excludedDiscontinuedCount: population.length - available.length,
-    excludedUnknownPriceCount:
-      limit === null
-        ? 0
-        : available.filter(rubber => rubber.price === null).length,
+    excludedUnknownPriceCount: countUnknownPriceExcluded(available, budget),
   };
   const candidates = available.filter(rubber => withinBudget(rubber, budget));
   if (candidates.length === 0)
@@ -255,9 +258,6 @@ export function suggestOppositeSide(
       level,
       new Set([rubberId, recommended.id])
     ),
-    recommendedTopTieCount: recommendedList.filter(
-      rubber =>
-        sideScore(rubber, role, level) === sideScore(recommended, role, level)
-    ).length,
+    recommendedTopTieCount: topTieCount(recommendedList, role, level),
   };
 }
