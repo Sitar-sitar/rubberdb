@@ -580,3 +580,36 @@ describe("片面指定の画面と.v1保存", () => {
     await waitFor(() => expect(document.activeElement).toBe(opener));
   });
 });
+
+describe("トップ画面の入口", () => {
+  it("h1 は1つで、ヒーローの2択が診断と検索へ誘導する", () => {
+    render(<Home />);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(
+      screen
+        .getByRole("link", { name: /おすすめを診断する/ })
+        .getAttribute("href")
+    ).toBe("#diagnose");
+    const searchLinks = screen
+      .getAllByRole("link", { name: /ラバーを探す/ })
+      .map(link => link.getAttribute("href"));
+    expect(searchLinks.every(href => href === "#catalog")).toBe(true);
+  });
+
+  it("ヘッダーのナビは3項目で、主要セクションの id が残っている", () => {
+    render(<Home />);
+    const nav = screen.getByRole("banner");
+    expect(within(nav).getAllByRole("link")).toHaveLength(4); // ロゴ＋3項目
+    for (const id of [
+      "top",
+      "diagnose",
+      "result",
+      "catalog",
+      "favorites",
+      "learn",
+      "china-guide",
+    ]) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
+  });
+});

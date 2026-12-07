@@ -6,15 +6,17 @@ export default function MiniMeter({
   label: string;
 }) {
   return (
-    <div>
-      <div className="mb-1 flex justify-between text-[9px] font-bold tracking-[.08em] text-[#6a7887]">
+    <div role="img" aria-label={`${label} ${value} / 5`}>
+      <div className="mb-1 flex items-baseline justify-between text-xs font-bold text-[#4a5d73]">
         <span>{label}</span>
-        <span>{value}</span>
+        <span className="font-display text-xl leading-none font-black text-[#082a59]">
+          {value}
+        </span>
       </div>
-      <div className="flex gap-1">
+      <div className="flex gap-1" aria-hidden="true">
         {[1, 2, 3, 4, 5].map(n => (
           <i
-            className={`h-1 flex-1 ${n <= value ? "bg-[#c7fa42]" : "bg-[#e5eaee]"}`}
+            className={`h-2 flex-1 rounded-sm ${n <= value ? "bg-[#1768db]" : "bg-[#dbe4ec]"}`}
             key={n}
           />
         ))}

@@ -1,6 +1,6 @@
 import type { Dispatch } from "react";
 import type { DiagnosisAction, DiagnosisState } from "@/utils/diagnosisState";
-import { Hand, RotateCcw } from "lucide-react";
+import { ArrowDown, Hand, RotateCcw } from "lucide-react";
 import { useId, useMemo } from "react";
 import { type Rubber, rubbers } from "@/lib/rubberData";
 import { type Role, type Side } from "@/types/favorites";
@@ -55,8 +55,8 @@ export default function DiagnosisSection({
     >
       <div className="grid gap-7 border-b border-[#d7e0e7] pb-8 md:grid-cols-[1fr_270px] md:items-end">
         <div>
-          <p className="font-mono text-[10px] font-black tracking-[.14em] text-[#1768db]">
-            STEP 01–03 / BUILD YOUR SET
+          <p className="text-xs font-black tracking-[.1em] text-[#1768db]">
+            かんたん診断
           </p>
           <h2 className="mt-4 text-4xl font-black tracking-[-.055em] md:text-5xl">
             2枚で、どんな卓球を
@@ -65,7 +65,7 @@ export default function DiagnosisSection({
           </h2>
         </div>
         <p className="text-sm leading-6 text-[#657487]">
-          フォアは得点のために、バックは次の一球のために。片面ずつ役割を選ぶと、セット全体のバランスが見えてきます。
+          フォアは得点のために、バックは次の一球のために。面ごとに役割を選ぶと、おすすめが決まります。
         </p>
       </div>
       <div className="mt-8 border border-[#d6e0e7] bg-white p-5">
@@ -283,11 +283,17 @@ export default function DiagnosisSection({
         </ChoiceGroup>
         <button
           onClick={() => dispatch({ type: "reset" })}
-          className="inline-flex items-center gap-2 text-xs font-bold text-[#6c7a88] hover:text-[#082a59]"
+          className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-[#4a5d73] hover:text-[#082a59]"
           type="button"
         >
           <RotateCcw size={14} /> 最初から選ぶ
         </button>
+        <a
+          href="#result"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#082a59] px-6 text-sm font-black text-white md:col-span-3 md:justify-self-start"
+        >
+          おすすめ結果を見る <ArrowDown size={16} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
@@ -420,7 +426,7 @@ function ChoiceButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`border px-3 py-2 text-[11px] font-black transition ${active ? "border-[#c7fa42] bg-[#c7fa42] text-[#082a59] shadow-[inset_0_-3px_0_#082a59]" : "border-[#cbd7e0] bg-white text-[#53687b] hover:border-[#082a59]"}`}
+      className={`min-h-11 border px-4 py-2 text-sm font-black transition ${active ? "border-[#c7fa42] bg-[#c7fa42] text-[#082a59] shadow-[inset_0_-3px_0_#082a59]" : "border-[#cbd7e0] bg-white text-[#53687b] hover:border-[#082a59]"}`}
       type="button"
     >
       {title}

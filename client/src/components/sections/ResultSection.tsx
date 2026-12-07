@@ -86,7 +86,7 @@ export default function ResultSection({
           <div className="grid gap-8 md:grid-cols-[1fr_290px] md:items-end">
             <div>
               <p className="font-mono text-[10px] font-black tracking-[.14em] text-[#1768db]">
-                STEP 04 / YOUR TWO-SIDED SET
+                おすすめの2枚
               </p>
               <h2 className="mt-4 text-4xl font-black tracking-[-.055em] md:text-5xl">
                 あなたの役割分担は、
@@ -130,7 +130,7 @@ export default function ResultSection({
             </div>
             <div className="border-l-4 border-[#c7fa42] bg-white p-5">
               <p className="font-mono text-[10px] font-black tracking-[.12em] text-[#365c82]">
-                SET TOTAL / REFERENCE
+                2枚の合計（参考）
               </p>
               <p className="mt-2 font-display text-4xl font-black tracking-[-.05em]">
                 {setPriceHeadline(setPrice)}
@@ -437,9 +437,9 @@ function SetCard({
       </p>
       <p className="mt-5 min-h-10 text-xs leading-5 text-[#e1ebf5]">{reason}</p>
       <div className="mt-5 grid grid-cols-3 gap-3">
-        <MiniMeter value={rubber.speed} label="SPEED" />
-        <MiniMeter value={rubber.spin} label="SPIN" />
-        <MiniMeter value={rubber.control} label="EASY" />
+        <MiniMeter value={rubber.speed} label="スピード" />
+        <MiniMeter value={rubber.spin} label="スピン" />
+        <MiniMeter value={rubber.control} label="コントロール" />
       </div>
       <div className="mt-6 border-l-2 border-[#c7fa42] pl-3">
         <p className="font-mono text-[9px] font-black tracking-[.1em] text-[#c7d6e5]">
