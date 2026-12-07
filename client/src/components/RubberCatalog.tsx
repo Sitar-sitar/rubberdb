@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowDownRight, Check, Search, X } from "lucide-react";
+import { Check, Search, X } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { brandTint } from "@/lib/brands";
 import { rubbers, type Rubber, type RubberType } from "@/lib/rubberData";
@@ -73,9 +73,9 @@ export default function RubberCatalog({
       <div className="bg-[#082a59] px-5 py-6 text-white [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:34px_34px]">
         <div className="mx-auto grid max-w-[1200px] gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
-            <h1 className="text-3xl font-black tracking-tight md:text-5xl">
+            <h2 className="text-3xl font-black tracking-tight md:text-4xl">
               卓球ラバーを探す
-            </h1>
+            </h2>
             <p className="mt-2 text-sm text-[#d6e3f2]">
               製品名やブランドで検索。候補を並べて比べられます。
             </p>
@@ -104,12 +104,6 @@ export default function RubberCatalog({
               {query && <X size={18} aria-hidden="true" />}
             </button>
           </div>
-          <a
-            href="#diagnose"
-            className={`${buttonClass} justify-self-start border-[#c7fa42]/60 text-[#c7fa42] sm:col-start-2 sm:row-start-1`}
-          >
-            フォア・バックを診断 <ArrowDownRight size={16} aria-hidden="true" />
-          </a>
         </div>
       </div>
       <div className="mx-auto max-w-[1240px] px-5 pt-4 pb-8">

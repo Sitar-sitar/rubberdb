@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import ChinaGuideSection from "@/components/sections/ChinaGuideSection";
 import DiagnosisSection from "@/components/sections/DiagnosisSection";
 import FavoritesSection from "@/components/sections/FavoritesSection";
+import HeroSection from "@/components/sections/HeroSection";
 import LearnSection from "@/components/sections/LearnSection";
 import ResultSection from "@/components/sections/ResultSection";
 import SiteFooter from "@/components/sections/SiteFooter";
@@ -112,8 +113,8 @@ export default function Home() {
       <SiteHeader
         favoriteCount={favorites.rubberIds.length + favorites.sets.length}
       />
-      <main id="top" className="scroll-mt-[68px]">
-        <RubberCatalog onInspect={inspectCatalog} />
+      <main>
+        <HeroSection />
         <DiagnosisSection
           diagnosis={diagnosis}
           dispatch={dispatch}
@@ -128,6 +129,7 @@ export default function Home() {
           onToggleCurrentSet={toggleCurrentSet}
           onInspect={inspect}
         />
+        <RubberCatalog onInspect={inspectCatalog} />
         <FavoritesSection
           sets={favorites.sets}
           rubberList={favoriteRubbers}

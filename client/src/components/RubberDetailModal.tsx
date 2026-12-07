@@ -95,9 +95,9 @@ export default function RubberDetailModal({
             </p>
           </div>
           <div className="mt-7 grid grid-cols-3 gap-3">
-            <MiniMeter value={rubber.speed} label="SPEED" />
-            <MiniMeter value={rubber.spin} label="SPIN" />
-            <MiniMeter value={rubber.control} label="EASY" />
+            <MiniMeter value={rubber.speed} label="スピード" />
+            <MiniMeter value={rubber.spin} label="スピン" />
+            <MiniMeter value={rubber.control} label="コントロール" />
           </div>
           <p className="mt-3 text-[10px] leading-5 text-[#718292]">
             性能メーターはメーカー間の表記差を補うための、サイト内比較用の目安です。
