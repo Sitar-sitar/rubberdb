@@ -2,7 +2,7 @@ import type { Dispatch } from "react";
 import type { DiagnosisAction, DiagnosisState } from "@/utils/diagnosisState";
 import type { DisplayedSet } from "@/utils/favorites";
 import type { OppositeSideSuggestion, SetSuggestion } from "@/utils/recommend";
-import { ChevronRight, CircleHelp, Heart, Sparkles } from "lucide-react";
+import { ChevronRight, CircleHelp, Heart } from "lucide-react";
 import { useMemo } from "react";
 import { type Rubber } from "@/lib/rubberData";
 import DiscontinuedNotice from "@/components/DiscontinuedNotice";
@@ -20,8 +20,8 @@ import {
 import {
   buildComparisonPanels,
   buildResultSummary,
-  sideLabel,
   handGuidance,
+  sideLabel,
 } from "@/utils/resultView";
 import { sideScore } from "@/utils/recommend";
 import { roleLabel } from "@/utils/roles";
@@ -32,16 +32,24 @@ export default function ResultSection({
   suggestion,
   displayedSet,
   currentSetSaved,
+  isSwapped,
+  onSwapSide,
+  onClearSwap,
   onToggleCurrentSet,
   onInspect,
+  onGoCatalog,
 }: {
   diagnosis: DiagnosisState;
   dispatch: Dispatch<DiagnosisAction>;
   suggestion: SetSuggestion | OppositeSideSuggestion;
   displayedSet: DisplayedSet | null;
   currentSetSaved: boolean;
+  isSwapped: boolean;
+  onSwapSide: (side: Side, rubberId: string) => void;
+  onClearSwap: () => void;
   onToggleCurrentSet: () => void;
   onInspect: (rubber: Rubber, context: DetailContext) => void;
+  onGoCatalog: () => void;
 }) {
   const { handedness, foreRole, backRole, level, mode, showAlternatives } =
     diagnosis;
@@ -67,10 +75,12 @@ export default function ResultSection({
     () => (fore && back ? calcSetPrice([fore, back]) : null),
     [back, fore]
   );
+
   return (
     <section
       id="result"
-      className="relative overflow-hidden bg-[#edf4fa] px-5 py-20 [background-image:linear-gradient(rgba(8,42,89,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(8,42,89,.06)_1px,transparent_1px)] [background-size:30px_30px]"
+      aria-label="おすすめ結果"
+      className="min-w-0 scroll-mt-20 space-y-4"
     >
       <p
         role="status"
@@ -81,69 +91,61 @@ export default function ResultSection({
       >
         {resultSummary}
       </p>
+
       {fore && back && setPrice ? (
-        <div className="relative mx-auto max-w-[1240px]">
-          <div className="grid gap-8 md:grid-cols-[1fr_290px] md:items-end">
-            <div>
-              <p className="font-mono text-[10px] font-black tracking-[.14em] text-[#1768db]">
-                おすすめの2枚
-              </p>
-              <h2 className="mt-4 text-4xl font-black tracking-[-.055em] md:text-5xl">
-                あなたの役割分担は、
-                <br />
-                この2枚から。
-              </h2>
-              <p className="mt-5 max-w-2xl text-sm leading-7 text-[#586d82]">
-                フォアは{" "}
-                <strong className="text-[#082a59]">
-                  {roleLabel("fore", foreRole)}
-                </strong>
-                、バックは{" "}
-                <strong className="text-[#082a59]">
-                  {roleLabel("back", backRole)}
-                </strong>{" "}
-                {mode === "both" && !displayedSet?.pinned
-                  ? "を優先した組み合わせです。"
-                  : "を役割として選択しています。"}
-                {handText}
-              </p>
-              {mode !== "both" && (
-                <p className="mt-3 text-xs leading-6 text-[#586d82]">
-                  反対面の役割・経験・予算から選んでいます。ラケットや厚さまで含めた相性を判定するものではありません
+        <>
+          {/* ネイビーのサマリーヘッダー */}
+          <div className="rounded-2xl bg-[#082a59] p-5 text-white shadow-sm">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#c7fa42] px-2.5 py-0.5 text-xs font-black text-[#082a59]">
+                    おすすめの2枚
+                  </span>
+                  {isSwapped && (
+                    <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
+                      候補入替中{" "}
+                      <button
+                        type="button"
+                        onClick={onClearSwap}
+                        className="ml-1 underline"
+                      >
+                        元に戻す
+                      </button>
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-2.5 text-xl font-black tracking-tight sm:text-2xl">
+                  フォア「{roleLabel("fore", foreRole)}」× バック「
+                  {roleLabel("back", backRole)}」
+                </h2>
+                <p className="mt-1.5 text-xs leading-6 text-[#d6e6f7]">
+                  {handText}
                 </p>
-              )}
-              {"fixedRubber" in suggestion && (
-                <FixedRubberNotice info={suggestion} />
-              )}
-              {displayedSet?.pinned && (
-                <p className="mt-4 max-w-2xl border-l-4 border-[#1768db] bg-white px-4 py-3 text-xs font-bold leading-6 text-[#365c82]">
-                  保存した組み合わせを表示しています。診断方法は両面おすすめに戻ります。{" "}
-                  <button
-                    onClick={() => dispatch({ type: "clearPinned" })}
-                    className="text-[#1768db] underline underline-offset-4"
-                    type="button"
-                  >
-                    現在の提案を見る
-                  </button>
+                {mode !== "both" && (
+                  <p className="mt-1.5 text-xs leading-5 text-[#c7d9ec]">
+                    反対面の役割・経験・予算から選んでいます。ラケットや厚さまで含めた相性を判定するものではありません
+                  </p>
+                )}
+                {"fixedRubber" in suggestion && (
+                  <FixedRubberNotice info={suggestion} />
+                )}
+              </div>
+
+              <div className="min-w-[180px] rounded-xl border border-white/15 bg-white/10 p-3.5 text-right">
+                <p className="text-xs font-bold text-[#d6e6f7]">
+                  2枚の合計（参考）
                 </p>
-              )}
-            </div>
-            <div className="border-l-4 border-[#c7fa42] bg-white p-5">
-              <p className="font-mono text-[10px] font-black tracking-[.12em] text-[#365c82]">
-                2枚の合計（参考）
-              </p>
-              <p className="mt-2 font-display text-4xl font-black tracking-[-.05em]">
-                {setPriceHeadline(setPrice)}
-              </p>
-              <p className="mt-1 text-xs font-bold leading-5 text-[#567088]">
-                {setPriceNote(setPrice)}
-              </p>
-              {mode !== "both" &&
-                suggestion.status === "ready" &&
-                "recommendedSide" in suggestion && (
-                  <div className="mt-3 border-t border-[#d7e0e7] pt-3 text-xs leading-5 text-[#567088]">
-                    <p>上記は指定品を含む2枚の参考額です。</p>
-                    <p className="mt-1 font-bold">
+                <p className="font-display mt-1 text-3xl font-black tabular-nums text-[#c7fa42]">
+                  {setPriceHeadline(setPrice)}
+                </p>
+                <p className="mt-0.5 text-xs text-[#d6e6f7]">
+                  {setPriceNote(setPrice)}
+                </p>
+                {mode !== "both" &&
+                  suggestion.status === "ready" &&
+                  "recommendedSide" in suggestion && (
+                    <p className="mt-2 border-t border-white/15 pt-2 text-xs font-bold text-white">
                       今回購入する{oppositeSideLabel}の参考価格：
                       {suggestion[suggestion.recommendedSide].price === null
                         ? "価格未確認"
@@ -151,116 +153,205 @@ export default function ResultSection({
                             suggestion[suggestion.recommendedSide].price
                           )}
                     </p>
-                  </div>
-                )}
-              <button
-                onClick={onToggleCurrentSet}
-                aria-pressed={currentSetSaved}
-                className={`mt-4 inline-flex items-center gap-2 px-3 py-2 text-[10px] font-black transition ${currentSetSaved ? "bg-[#082a59] text-white" : "bg-[#c7fa42] text-[#082a59] hover:bg-[#b9ed32]"}`}
-                type="button"
+                  )}
+              </div>
+            </div>
+
+            {displayedSet?.pinned && (
+              <p className="mt-4 rounded-xl border-l-4 border-[#c7fa42] bg-white/10 px-3.5 py-2.5 text-xs font-bold leading-5 text-white">
+                保存した組み合わせを表示しています。診断方法は両面おすすめに戻ります。{" "}
+                <button
+                  onClick={() => dispatch({ type: "clearPinned" })}
+                  className="text-[#c7fa42] underline underline-offset-4"
+                  type="button"
+                >
+                  現在の提案を見る
+                </button>
+              </p>
+            )}
+
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3.5">
+              <div
+                role="group"
+                aria-label="利き手"
+                className="flex items-center gap-1.5"
               >
-                <Heart
-                  size={13}
-                  fill={currentSetSaved ? "currentColor" : "none"}
-                />{" "}
-                {currentSetSaved ? "保存済みのセット" : "このセットを保存"}
-              </button>
-              {mode !== "both" && (
-                <p className="mt-2 text-[10px] leading-5 text-[#567088]">
-                  2枚の組み合わせと条件を保存します。片面指定の設定は保存されません
-                </p>
-              )}
+                <span className="text-xs font-bold text-[#d6e6f7]">
+                  利き手：
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={handedness === "right"}
+                  onClick={() =>
+                    dispatch({ type: "setHandedness", handedness: "right" })
+                  }
+                  className={`min-h-11 rounded-lg px-3 text-xs font-black transition ${
+                    handedness === "right"
+                      ? "bg-white text-[#082a59]"
+                      : "bg-white/10 text-[#e2edf7] hover:bg-white/20"
+                  }`}
+                >
+                  右利き
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={handedness === "left"}
+                  onClick={() =>
+                    dispatch({ type: "setHandedness", handedness: "left" })
+                  }
+                  className={`min-h-11 rounded-lg px-3 text-xs font-black transition ${
+                    handedness === "left"
+                      ? "bg-white text-[#082a59]"
+                      : "bg-white/10 text-[#e2edf7] hover:bg-white/20"
+                  }`}
+                >
+                  左利き
+                </button>
+              </div>
+
+              <div className="text-right">
+                <button
+                  onClick={onToggleCurrentSet}
+                  aria-pressed={currentSetSaved}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-xs font-black transition ${
+                    currentSetSaved
+                      ? "bg-white text-[#082a59]"
+                      : "bg-[#c7fa42] text-[#082a59] hover:bg-[#b9ed32]"
+                  }`}
+                  type="button"
+                >
+                  <Heart
+                    size={14}
+                    fill={currentSetSaved ? "currentColor" : "none"}
+                    aria-hidden="true"
+                  />
+                  {currentSetSaved ? "保存済みのセット" : "このセットを保存"}
+                </button>
+                {mode !== "both" && (
+                  <p className="mt-1.5 text-[11px] text-[#c7d9ec]">
+                    2枚の組み合わせと条件を保存します。片面指定の設定は保存されません
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-          <div className="mt-9 overflow-hidden border border-[#082a59] bg-[#082a59] text-white">
-            <div className="flex items-center justify-between border-b border-white/15 px-6 py-4">
-              <div>
-                <p className="font-mono text-[10px] font-black tracking-[.13em] text-[#c7fa42]">
-                  SET MAP /{" "}
-                  {handedness === "right" ? "RIGHT-HANDED" : "LEFT-HANDED"}
-                </p>
-                <p className="mt-1 text-sm font-black">
-                  役割の違う2枚を、同じラケットに。
-                </p>
-              </div>
-              <span className="grid h-9 w-9 place-items-center rounded-full border border-[#c7fa42] text-[#c7fa42]">
-                <Sparkles size={16} />
-              </span>
-            </div>
-            <div className="grid lg:grid-cols-[1fr_64px_1fr]">
-              <SetCard
-                side="fore"
-                source={
-                  displayedSet?.pinned
-                    ? "保存したラバー"
-                    : mode === "fixedFore"
-                      ? "あなたが指定"
-                      : "おすすめ"
-                }
-                role={roleLabel("fore", foreRole)}
-                rubber={fore}
-                reason={
-                  displayedSet?.pinned
-                    ? "保存した組み合わせのフォアです。"
-                    : mode === "fixedFore"
-                      ? "この面は指定したラバーです"
-                      : foreRole === "spin"
-                        ? "回転と弧線を使って、自分から先に攻めるための一枚。"
-                        : foreRole === "counter"
-                          ? "早い打点で相手の球を押し返し、得点につなげる一枚。"
-                          : "ミスを減らし、ラリーの起点をつくる一枚。"
-                }
-                onInspect={() =>
-                  onInspect(fore, {
-                    kind: "side",
-                    side: "fore",
-                    role: roleLabel("fore", foreRole),
-                  })
-                }
-              />
-              <div className="relative z-10 grid place-items-center">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#c7fa42] text-lg text-[#082a59]">
-                  +
+
+          {/* 白基調・高コントラストのフォア／バック 2枚カード */}
+          <div className="grid gap-4 md:grid-cols-2">
+            <SetCard
+              side="fore"
+              source={
+                displayedSet?.pinned
+                  ? "保存したラバー"
+                  : mode === "fixedFore"
+                    ? "あなたが指定"
+                    : "おすすめ"
+              }
+              role={roleLabel("fore", foreRole)}
+              rubber={fore}
+              reason={
+                displayedSet?.pinned
+                  ? "保存した組み合わせのフォアです。"
+                  : mode === "fixedFore"
+                    ? "この面は指定したラバーです"
+                    : foreRole === "spin"
+                      ? "回転と弧線を使って、自分から先に攻めるための一枚。"
+                      : foreRole === "counter"
+                        ? "早い打点で相手の球を押し返し、得点につなげる一枚。"
+                        : "ミスを減らし、ラリーの起点をつくる一枚。"
+              }
+              onInspect={() =>
+                onInspect(fore, {
+                  kind: "side",
+                  side: "fore",
+                  role: roleLabel("fore", foreRole),
+                })
+              }
+            />
+            <SetCard
+              side="back"
+              source={
+                displayedSet?.pinned
+                  ? "保存したラバー"
+                  : mode === "fixedBack"
+                    ? "あなたが指定"
+                    : "おすすめ"
+              }
+              role={roleLabel("back", backRole)}
+              rubber={back}
+              reason={
+                displayedSet?.pinned
+                  ? "保存した組み合わせのバックです。"
+                  : mode === "fixedBack"
+                    ? "この面は指定したラバーです"
+                    : backRole === "control"
+                      ? "ブロックと台上を安定させ、次のフォアにつなぐ一枚。"
+                      : backRole === "counter"
+                        ? "バックでも早く打ち返し、相手を待たせない一枚。"
+                        : "バックでも回転をかけ、両ハンドでラリーを組み立てる一枚。"
+              }
+              onInspect={() =>
+                onInspect(back, {
+                  kind: "side",
+                  side: "back",
+                  role: roleLabel("back", backRole),
+                })
+              }
+            />
+          </div>
+
+          {/* 2枚の役割バランス比較バー */}
+          <div className="rounded-2xl border border-[#d7e0e7] bg-white p-4 shadow-sm sm:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-black text-[#082a59]">
+                2枚の役割バランス比較
+              </h3>
+              <div className="flex items-center gap-3 text-xs font-bold">
+                <span className="inline-flex items-center gap-1.5 text-[#be123c]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#e11d48]" />
+                  フォア
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[#0f172a]">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#0f172a]" />
+                  バック
                 </span>
               </div>
-              <div className="border-t border-white/15 lg:border-l lg:border-t-0">
-                <SetCard
-                  side="back"
-                  source={
-                    displayedSet?.pinned
-                      ? "保存したラバー"
-                      : mode === "fixedBack"
-                        ? "あなたが指定"
-                        : "おすすめ"
-                  }
-                  role={roleLabel("back", backRole)}
-                  rubber={back}
-                  reason={
-                    displayedSet?.pinned
-                      ? "保存した組み合わせのバックです。"
-                      : mode === "fixedBack"
-                        ? "この面は指定したラバーです"
-                        : backRole === "control"
-                          ? "ブロックと台上を安定させ、次のフォアにつなぐ一枚。"
-                          : backRole === "counter"
-                            ? "バックでも早く打ち返し、相手を待たせない一枚。"
-                            : "バックでも回転をかけ、両ハンドでラリーを組み立てる一枚。"
-                  }
-                  onInspect={() =>
-                    onInspect(back, {
-                      kind: "side",
-                      side: "back",
-                      role: roleLabel("back", backRole),
-                    })
-                  }
-                />
-              </div>
+            </div>
+            <div className="space-y-3">
+              {(
+                [
+                  ["スピード", fore.speed, back.speed],
+                  ["スピン", fore.spin, back.spin],
+                  ["コントロール", fore.control, back.control],
+                ] as const
+              ).map(([label, fv, bv]) => (
+                <div key={label}>
+                  <div className="mb-1 flex justify-between text-xs">
+                    <span className="font-bold text-[#4a5d73]">{label}</span>
+                    <span className="tabular-nums text-[#52677a]">
+                      フォア <strong className="text-[#be123c]">{fv}</strong> /
+                      バック <strong className="text-[#0f172a]">{bv}</strong>
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2" aria-hidden="true">
+                    <div className="h-2.5 overflow-hidden rounded-full bg-[#e8eff5]">
+                      <div
+                        className="h-full rounded-full bg-[#e11d48]"
+                        style={{ width: `${fv * 20}%` }}
+                      />
+                    </div>
+                    <div className="h-2.5 overflow-hidden rounded-full bg-[#e8eff5]">
+                      <div
+                        className="h-full rounded-full bg-[#0f172a]"
+                        style={{ width: `${bv * 20}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          <p className="mt-5 flex items-start gap-2 text-xs leading-5 text-[#607389]">
-            <CircleHelp className="mt-0.5 shrink-0" size={15} />{" "}
-            提案は公式価格・種別と、サイト内の性能傾向を使った選択支援です。点数はサイト内の目安で、公式の性能順位ではありません。厚さやラケットとの相性によって打球感は変わります。
-          </p>
+
           {comparisonPanels.map(panel => (
             <TieNotice
               key={panel.side}
@@ -269,40 +360,38 @@ export default function ResultSection({
             />
           ))}
           {comparisonPanels.length > 0 && !hasComparisons && (
-            <p className="mt-4 text-xs text-[#607389]">
-              ほかの候補はありません
-            </p>
+            <p className="text-xs text-[#52677a]">ほかの候補はありません</p>
           )}
           {hasComparisons && (
-            <>
-              <div className="mt-8 text-center">
-                <button
-                  onClick={() => dispatch({ type: "toggleAlternatives" })}
-                  aria-expanded={showAlternatives}
-                  aria-controls="set-alternatives"
-                  className="inline-flex items-center gap-2 border border-[#082a59] bg-white px-5 py-3 text-xs font-black text-[#082a59] transition hover:bg-[#082a59] hover:text-white"
-                  type="button"
-                >
-                  {showAlternatives
-                    ? "ほかの組み合わせを閉じる"
-                    : "ほかの候補も比べる"}{" "}
-                  <ChevronRight
-                    className={showAlternatives ? "rotate-90" : ""}
-                    size={15}
-                  />
-                </button>
-              </div>
+            <div>
+              <button
+                onClick={() => dispatch({ type: "toggleAlternatives" })}
+                aria-expanded={showAlternatives}
+                aria-controls="set-alternatives"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#082a59] bg-white px-5 py-2.5 text-xs font-black text-[#082a59] transition hover:bg-[#082a59] hover:text-white"
+                type="button"
+              >
+                {showAlternatives
+                  ? "ほかの組み合わせを閉じる"
+                  : "ほかの候補も比べる（入れ替えて試す）"}
+                <ChevronRight
+                  className={showAlternatives ? "rotate-90" : ""}
+                  size={15}
+                  aria-hidden="true"
+                />
+              </button>
               <div
                 id="set-alternatives"
                 hidden={!showAlternatives}
                 className={
                   showAlternatives
-                    ? `mt-5 grid gap-4 ${mode === "both" ? "md:grid-cols-2" : ""}`
+                    ? `mt-3 grid gap-4 ${mode === "both" ? "md:grid-cols-2" : ""}`
                     : undefined
                 }
               >
                 {comparisonPanels.map(panel => {
                   const role = panel.side === "fore" ? foreRole : backRole;
+                  const activeId = panel.side === "fore" ? fore.id : back.id;
                   return (
                     <AlternativeList
                       key={panel.side}
@@ -310,6 +399,7 @@ export default function ResultSection({
                         panel.side === "fore" ? "フォアの候補" : "バックの候補"
                       }
                       list={panel.alternatives}
+                      activeId={activeId}
                       sameScoreIds={
                         new Set(
                           panel.alternatives
@@ -323,6 +413,7 @@ export default function ResultSection({
                       }
                       side={panel.side}
                       role={roleLabel(panel.side, role)}
+                      onSwap={rubber => onSwapSide(panel.side, rubber.id)}
                       onInspect={rubber =>
                         onInspect(rubber, {
                           kind: "side",
@@ -334,14 +425,19 @@ export default function ResultSection({
                   );
                 })}
               </div>
-            </>
+            </div>
           )}
-        </div>
+
+          <p className="flex items-start gap-2 text-xs leading-5 text-[#52677a]">
+            <CircleHelp className="mt-0.5 shrink-0" size={15} />
+            提案は公式価格・種別と、サイト内の性能傾向を使った選択支援です。点数はサイト内の目安で、公式の性能順位ではありません。厚さやラケットとの相性によって打球感は変わります。
+          </p>
+        </>
       ) : (
-        <div className="relative mx-auto max-w-[1240px] border border-[#cbd8e1] bg-white p-6">
-          <h2 className="text-2xl font-black">{resultSummary}</h2>
+        <div className="rounded-2xl border border-[#cbd8e1] bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-black text-[#082a59]">{resultSummary}</h2>
           {mode === "both" ? (
-            <p className="mt-3">
+            <p className="mt-3 text-sm text-[#4a5d73]">
               該当する製品は{" "}
               {suggestion.status === "insufficient"
                 ? suggestion.candidateCount
@@ -351,46 +447,52 @@ export default function ResultSection({
           ) : (
             <>
               {"fixedRubber" in suggestion && (
-                <div className="mt-4">
-                  <div className="bg-[#082a59] text-white">
-                    <SetCard
-                      side={fixedSide}
-                      source="あなたが指定"
-                      role={roleLabel(
-                        fixedSide,
-                        fixedSide === "fore" ? foreRole : backRole
-                      )}
-                      rubber={suggestion.fixedRubber}
-                      reason="この面は指定したラバーです"
-                      onInspect={() =>
-                        onInspect(suggestion.fixedRubber, {
-                          kind: "side",
-                          side: fixedSide,
-                          role: roleLabel(
-                            fixedSide,
-                            fixedSide === "fore" ? foreRole : backRole
-                          ),
-                        })
-                      }
-                    />
-                  </div>
-                  <FixedRubberNotice info={suggestion} />
-                  <p className="mt-3 text-sm">
+                <div className="mt-4 space-y-3">
+                  <SetCard
+                    side={fixedSide}
+                    source="あなたが指定"
+                    role={roleLabel(
+                      fixedSide,
+                      fixedSide === "fore" ? foreRole : backRole
+                    )}
+                    rubber={suggestion.fixedRubber}
+                    reason="この面は指定したラバーです"
+                    onInspect={() =>
+                      onInspect(suggestion.fixedRubber, {
+                        kind: "side",
+                        side: fixedSide,
+                        role: roleLabel(
+                          fixedSide,
+                          fixedSide === "fore" ? foreRole : backRole
+                        ),
+                      })
+                    }
+                  />
+                  <FixedRubberNotice info={suggestion} dark={false} />
+                  <p className="text-sm text-[#4a5d73]">
                     おすすめ候補0件。予算を変更するか、指定品を選び直してください。
                   </p>
                 </div>
               )}
               <a
                 href="#fixed-rubber-select"
-                className="mt-4 inline-block text-[#0c477b] underline"
+                className="mt-4 inline-block text-sm font-bold text-[#1768db] underline"
               >
                 指定品を選び直す
               </a>
             </>
           )}
-          <div className="mt-4 flex flex-wrap gap-4 text-[#0c477b] underline">
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold text-[#1768db] underline">
             <a href="#diagnose">予算を選び直す</a>
-            <a href="#catalog">カタログを見る</a>
+            <a
+              href="#catalog"
+              onClick={event => {
+                event.preventDefault();
+                onGoCatalog();
+              }}
+            >
+              カタログを見る
+            </a>
           </div>
         </div>
       )}
@@ -413,55 +515,87 @@ function SetCard({
   reason: string;
   onInspect: () => void;
 }) {
+  const isFore = side === "fore";
   return (
     <article
-      aria-label={side === "fore" ? "フォアのラバー" : "バックのラバー"}
-      className="min-w-0 p-6"
+      aria-label={isFore ? "フォアのラバー" : "バックのラバー"}
+      className={`flex min-w-0 flex-col justify-between gap-4 rounded-2xl border border-[#d7e0e7] border-t-4 bg-white p-5 shadow-sm ${
+        isFore ? "border-t-[#e11d48]" : "border-t-[#0f172a]"
+      }`}
     >
-      <p className="font-mono text-[10px] font-black tracking-[.13em] text-[#c7fa42]">
-        {sideHeading(side)} / {role}
-      </p>
-      <p className="mt-2 text-xs font-bold text-[#c7fa42]">{source}</p>
-      <span
-        className={`mt-4 inline-block px-2 py-1 text-[9px] font-black tracking-[.08em] ${brandTint[rubber.brand]}`}
-      >
-        {rubber.brand}
-      </span>
-      <h3 className="mt-3 break-words text-2xl font-black tracking-[-.05em]">
-        {rubber.name}
-      </h3>
-      <DiscontinuedNotice rubber={rubber} />
-      <p className="mt-2 text-xs text-[#b8cbe0]">
-        {rubber.type} / {rubber.hardness} / 公式確認{" "}
-        {verifiedLabel(rubber.verifiedAt)}
-      </p>
-      <p className="mt-5 min-h-10 text-xs leading-5 text-[#e1ebf5]">{reason}</p>
-      <div className="mt-5 grid grid-cols-3 gap-3">
-        <MiniMeter value={rubber.speed} label="スピード" />
-        <MiniMeter value={rubber.spin} label="スピン" />
-        <MiniMeter value={rubber.control} label="コントロール" />
-      </div>
-      <div className="mt-6 border-l-2 border-[#c7fa42] pl-3">
-        <p className="font-mono text-[9px] font-black tracking-[.1em] text-[#c7d6e5]">
-          OFFICIAL DATA
-        </p>
-        <div className="mt-2 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-sm font-black text-[#c7fa42]">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <span
+              className={`rounded-md px-2 py-0.5 text-xs font-black text-white ${
+                isFore ? "bg-[#e11d48]" : "bg-[#0f172a]"
+              }`}
+            >
+              {sideHeading(side)}
+            </span>
+            <span className="rounded-md bg-[#edf2f7] px-2 py-0.5 text-xs font-bold text-[#082a59]">
+              {source}
+            </span>
+          </div>
+          <span className="text-xs font-bold text-[#4a5d73]">{role}</span>
+        </div>
+
+        <div className="mt-3 flex items-baseline justify-between gap-2">
+          <div className="min-w-0">
+            <span
+              className={`inline-block rounded px-2 py-0.5 text-[11px] font-black ${brandTint[rubber.brand]}`}
+            >
+              {rubber.brand}
+            </span>
+            <h3 className="mt-1.5 break-words text-xl font-black tracking-tight text-[#082a59]">
+              {rubber.name}
+            </h3>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="text-base font-black tabular-nums text-[#082a59]">
               {formatPriceLabel(rubber.price)}
             </p>
-            <p className="mt-1 text-xs font-bold text-white">
-              {rubber.hardness} / {rubber.type}
+            <p className="text-xs text-[#52677a]">
+              {rubber.type}・硬度 {rubber.hardness}
             </p>
           </div>
-          <button
-            onClick={onInspect}
-            className="text-[10px] font-black text-white underline decoration-[#c7fa42] underline-offset-4"
-            type="button"
-          >
-            詳細を見る <ChevronRight className="inline" size={12} />
-          </button>
         </div>
+
+        <DiscontinuedNotice rubber={rubber} />
+        <p className="mt-2.5 rounded-xl bg-[#f4f7fa] p-3 text-xs leading-5 text-[#4a5d73]">
+          {reason}
+        </p>
+
+        <div className="mt-4 space-y-2.5">
+          <MiniMeter
+            value={rubber.speed}
+            label="スピード"
+            barColor="bg-[#0284c7]"
+          />
+          <MiniMeter
+            value={rubber.spin}
+            label="スピン"
+            barColor="bg-[#e11d48]"
+          />
+          <MiniMeter
+            value={rubber.control}
+            label="コントロール"
+            barColor="bg-[#059669]"
+          />
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-2 border-t border-[#e6edf3] pt-3 text-xs">
+        <span className="text-[#52677a]">
+          公式確認 {verifiedLabel(rubber.verifiedAt)}
+        </span>
+        <button
+          onClick={onInspect}
+          className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#cbd7e0] px-3.5 font-black text-[#082a59] transition hover:bg-[#f4f7fa]"
+          type="button"
+        >
+          詳細を見る <ChevronRight size={14} aria-hidden="true" />
+        </button>
       </div>
     </article>
   );
@@ -469,15 +603,28 @@ function SetCard({
 
 function FixedRubberNotice({
   info,
+  dark = true,
 }: {
   info: {
     fixedDiscontinued: boolean;
     fixedPriceUnknown: boolean;
     fixedOverBudget: boolean;
   };
+  dark?: boolean;
 }) {
+  if (
+    !info.fixedDiscontinued &&
+    !info.fixedPriceUnknown &&
+    !info.fixedOverBudget
+  ) {
+    return null;
+  }
   return (
-    <div className="mt-3 space-y-1 text-xs leading-6 text-[#586d82]">
+    <div
+      className={`mt-2.5 space-y-1 text-xs leading-5 ${
+        dark ? "text-[#ffe7a3]" : "text-[#586d82]"
+      }`}
+    >
       {info.fixedDiscontinued && (
         <p>
           指定品は廃番です。手持ちの使用を想定しています。購入する場合は在庫を確認してください
@@ -496,53 +643,74 @@ function FixedRubberNotice({
 function AlternativeList({
   title,
   list,
+  activeId,
   sameScoreIds,
   side,
   role,
+  onSwap,
   onInspect,
 }: {
   title: string;
   list: Rubber[];
+  activeId: string;
   sameScoreIds: ReadonlySet<string>;
   side: Side;
   role: string;
+  onSwap: (rubber: Rubber) => void;
   onInspect: (rubber: Rubber) => void;
 }) {
   return (
-    <div className="border border-[#d6e0e7] bg-white p-5">
-      <p className="font-mono text-[10px] font-black tracking-[.12em] text-[#1768db]">
+    <div className="rounded-2xl border border-[#d7e0e7] bg-white p-4 shadow-sm">
+      <p className="text-[11px] font-black text-[#1768db]">
         {sideHeading(side)}
       </p>
-      <h3 className="mt-2 text-lg font-black">{title}</h3>
-      <div className="mt-4 divide-y divide-[#e2e8ed]">
-        {list.map(rubber => (
-          <div
-            className="flex items-center justify-between gap-3 py-3"
-            key={rubber.id}
-          >
-            <div>
-              <p
-                className={`inline-block px-1.5 py-0.5 text-[9px] font-black ${brandTint[rubber.brand]}`}
-              >
-                {rubber.brand}
-              </p>
-              <p className="mt-1 text-sm font-black">{rubber.name}</p>
-              <p className="mt-1 text-[10px] text-[#68788a]">
-                {sameScoreIds.has(rubber.id) ? "同じ評価の候補" : "次の候補"}
-              </p>
-              <p className="mt-1 text-[10px] text-[#68788a]">
-                {formatPriceLabel(rubber.price)} / {rubber.hardness}
-              </p>
-            </div>
-            <button
-              onClick={() => onInspect(rubber)}
-              className="text-[10px] font-black text-[#0c477b] underline underline-offset-4"
-              type="button"
+      <h3 className="mt-0.5 text-base font-black text-[#082a59]">{title}</h3>
+      <div className="mt-3 divide-y divide-[#e6edf3]">
+        {list.map(rubber => {
+          const swapped = rubber.id === activeId;
+          return (
+            <div
+              className="flex items-center justify-between gap-2 py-2.5"
+              key={rubber.id}
             >
-              詳細
-            </button>
-          </div>
-        ))}
+              <div className="min-w-0">
+                <span
+                  className={`inline-block rounded px-1.5 py-0.5 text-[10px] font-black ${brandTint[rubber.brand]}`}
+                >
+                  {rubber.brand}
+                </span>
+                <p className="mt-1 truncate text-sm font-black text-[#082a59]">
+                  {rubber.name}
+                </p>
+                <p className="text-xs text-[#52677a]">
+                  {sameScoreIds.has(rubber.id) ? "同じ評価の候補" : "次の候補"}{" "}
+                  ・ {formatPriceLabel(rubber.price)} / {rubber.hardness}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                <button
+                  onClick={() => onSwap(rubber)}
+                  aria-pressed={swapped}
+                  className={`min-h-11 rounded-lg border px-2.5 text-xs font-bold transition ${
+                    swapped
+                      ? "border-[#1768db] bg-[#edf4ff] text-[#1768db]"
+                      : "border-[#cbd7e0] bg-[#f8fafc] text-[#082a59] hover:border-[#082a59]"
+                  }`}
+                  type="button"
+                >
+                  {swapped ? "試用中" : "入替"}
+                </button>
+                <button
+                  onClick={() => onInspect(rubber)}
+                  className="min-h-11 px-2 text-xs font-black text-[#0c477b] underline underline-offset-4"
+                  type="button"
+                >
+                  詳細
+                </button>
+              </div>
+            </div>
+          );
+        })}
       </div>
       <p className="sr-only">{role}</p>
     </div>
@@ -551,7 +719,7 @@ function AlternativeList({
 
 function TieNotice({ side, count }: { side: string; count: number }) {
   return count > 1 ? (
-    <p className="mt-3 text-xs leading-5 text-[#365c82]">
+    <p className="text-xs leading-5 text-[#365c82]">
       {side}：同じ評価の候補が他に{count - 1}
       件あります。表示中の製品はその中の一例です。
     </p>
