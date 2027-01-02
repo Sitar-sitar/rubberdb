@@ -69,18 +69,18 @@ export default function RubberCatalog({
   }
 
   return (
-    <section id="catalog" className="scroll-mt-[68px] bg-[#f1f6f9]">
-      <div className="bg-[#082a59] px-5 py-6 text-white [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:34px_34px]">
-        <div className="mx-auto grid max-w-[1200px] gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
+    <section id="catalog" className="scroll-mt-16 bg-[#f4f7fa]">
+      <div className="border-b border-[#d7e0e7] bg-white px-4 py-5 sm:px-5">
+        <div className="mx-auto max-w-[1240px] space-y-3">
           <div>
-            <h2 className="text-3xl font-black tracking-tight md:text-4xl">
+            <h2 className="text-2xl font-black tracking-tight text-[#082a59] sm:text-3xl">
               卓球ラバーを探す
             </h2>
-            <p className="mt-2 text-sm text-[#d6e3f2]">
-              製品名やブランドで検索。候補を並べて比べられます。
+            <p className="mt-1 text-xs text-[#52677a] sm:text-sm">
+              製品名・ブランド・特徴で検索し、性能目安を見ながら最大2製品を並べて比べられます。
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-md border border-[#aabcc9] bg-white pl-3 text-[#102c4b] sm:col-span-2 sm:row-start-2">
+          <div className="flex items-center gap-2 rounded-xl border border-[#aabcc9] bg-[#f8fafc] pl-3 text-[#102c4b]">
             <Search size={18} aria-hidden="true" />
             <input
               ref={searchRef}
@@ -89,7 +89,7 @@ export default function RubberCatalog({
               placeholder="例：ファスターク、JOOLA、表ソフト"
               value={query}
               onChange={event => changeFilter("query", event.target.value)}
-              className="min-h-11 min-w-0 flex-1 text-base [&::-webkit-search-cancel-button]:hidden"
+              className="min-h-11 min-w-0 flex-1 bg-transparent text-base [&::-webkit-search-cancel-button]:hidden"
             />
             <button
               type="button"
@@ -106,9 +106,9 @@ export default function RubberCatalog({
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-[1240px] px-5 pt-4 pb-8">
+      <div className="mx-auto max-w-[1240px] px-4 pt-5 pb-10 sm:px-5">
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
-          <label className="grid min-w-0 gap-1 text-xs font-bold">
+          <label className="grid min-w-0 gap-1 text-xs font-bold text-[#4a5d73]">
             種別
             <select
               aria-label="ラバーの種別"
@@ -122,7 +122,7 @@ export default function RubberCatalog({
               ))}
             </select>
           </label>
-          <label className="grid min-w-0 gap-1 text-xs font-bold">
+          <label className="grid min-w-0 gap-1 text-xs font-bold text-[#4a5d73]">
             ブランド
             <select
               className={filterClass}
@@ -135,7 +135,7 @@ export default function RubberCatalog({
               ))}
             </select>
           </label>
-          <label className="grid min-w-0 gap-1 text-xs font-bold">
+          <label className="grid min-w-0 gap-1 text-xs font-bold text-[#4a5d73]">
             予算（1枚）
             <select
               className={filterClass}
@@ -152,7 +152,7 @@ export default function RubberCatalog({
           <p
             role="status"
             aria-label="カタログの検索結果"
-            className="font-black"
+            className="font-black text-[#082a59]"
           >
             検索結果 {results.length}件
           </p>
@@ -181,34 +181,55 @@ export default function RubberCatalog({
           </p>
         )}
         {results.length ? (
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {visible.map(rubber => {
               const checked = selected.includes(rubber);
               return (
                 <article
                   key={rubber.id}
-                  className={`rounded-lg border bg-white p-3 sm:p-4 ${checked ? "border-[#86a65e]" : "border-[#cbd8e1]"}`}
+                  className={`flex flex-col justify-between gap-3 rounded-2xl border bg-white p-4 shadow-sm ${checked ? "border-[#1768db] ring-1 ring-[#1768db]" : "border-[#d7e0e7]"}`}
                 >
-                  <span
-                    className={`inline-block px-2 py-0.5 text-xs font-bold ${brandTint[rubber.brand]}`}
-                  >
-                    {rubber.brand}
-                  </span>
-                  <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h2 className="text-lg font-black">{rubber.name}</h2>
-                    <p className="text-sm font-black">
-                      {formatPriceLabel(rubber.price)}
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-block rounded px-2 py-0.5 text-xs font-bold ${brandTint[rubber.brand]}`}
+                      >
+                        {rubber.brand}
+                      </span>
+                      <p className="text-sm font-black tabular-nums text-[#082a59]">
+                        {formatPriceLabel(rubber.price)}
+                      </p>
+                    </div>
+                    <h3 className="mt-2 text-base font-black text-[#082a59]">
+                      {rubber.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs text-[#52677a]">
+                      {rubber.type} ・ 硬度{" "}
+                      {rubber.hardness === "—" ? "未確認" : rubber.hardness}
+                      {rubber.discontinued && " ・ 生産終了"}
                     </p>
+                    <div
+                      className="mt-2.5 flex flex-wrap gap-1.5 text-xs font-bold tabular-nums text-[#4a5d73]"
+                      aria-label={`スピード${rubber.speed} スピン${rubber.spin} コントロール${rubber.control}`}
+                    >
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-0.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#0284c7]" />
+                        速 <strong className="text-[#082a59]">{rubber.speed}</strong>
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-0.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#e11d48]" />
+                        回 <strong className="text-[#082a59]">{rubber.spin}</strong>
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-0.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                        安 <strong className="text-[#082a59]">{rubber.control}</strong>
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-1 text-sm text-[#52677a]">
-                    {rubber.type} ・ 硬度{" "}
-                    {rubber.hardness === "—" ? "未確認" : rubber.hardness}
-                    {rubber.discontinued && " ・ 生産終了"}
-                  </p>
-                  <div className="mt-2 flex flex-wrap justify-between gap-2 border-t border-[#d7e0e7] pt-2">
+                  <div className="flex flex-wrap justify-between gap-2 border-t border-[#e6edf3] pt-2.5">
                     <button
                       type="button"
-                      className={buttonClass}
+                      className={`${buttonClass} flex-1`}
                       aria-label={`${rubber.name}の詳細を開く`}
                       onClick={() => onInspect(rubber)}
                     >
@@ -218,7 +239,7 @@ export default function RubberCatalog({
                       type="button"
                       aria-pressed={checked}
                       aria-label={`${rubber.name}を比較対象にする`}
-                      className={`${buttonClass} disabled:opacity-60 ${checked ? "bg-[#eff8dc]" : ""}`}
+                      className={`${buttonClass} flex-1 disabled:opacity-60 ${checked ? "border-[#1768db] bg-[#edf4ff] text-[#1768db]" : ""}`}
                       disabled={!checked && selected.length === 2}
                       onClick={() => toggle(rubber)}
                     >

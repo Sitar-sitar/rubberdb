@@ -5,8 +5,10 @@ import { formatPriceLabel } from "@/utils/price";
 
 export default function ChinaGuideSection({
   onInspect,
+  onGoDiagnose,
 }: {
   onInspect: (rubber: Rubber) => void;
+  onGoDiagnose?: () => void;
 }) {
   const beginnerChinaGuide = useMemo(
     () =>
@@ -144,7 +146,13 @@ export default function ChinaGuideSection({
           </p>
           <a
             href="#diagnose"
-            className="inline-flex items-center justify-center gap-2 bg-[#c7fa42] px-4 py-3 text-xs font-black text-[#082a59] transition hover:bg-white"
+            onClick={event => {
+              if (onGoDiagnose) {
+                event.preventDefault();
+                onGoDiagnose();
+              }
+            }}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#c7fa42] px-4 py-3 text-xs font-black text-[#082a59] transition hover:bg-white"
           >
             両面セットを診断 <ArrowDownRight size={14} />
           </a>

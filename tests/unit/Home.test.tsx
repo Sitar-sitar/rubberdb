@@ -31,6 +31,7 @@ beforeEach(() => {
     value: vi.fn(() => ({ matches: true })),
   });
   Element.prototype.scrollIntoView = vi.fn();
+  window.scrollTo = vi.fn();
 });
 afterEach(() => {
   cleanup();
@@ -48,9 +49,15 @@ const oppositeImplementation = vi
   .mocked(recommend.suggestOppositeSide)
   .getMockImplementation()!;
 
+function openTab(name: string) {
+  const banner = screen.getByRole("banner");
+  fireEvent.click(within(banner).getByRole("link", { name: new RegExp(name) }));
+}
+
 describe("検索カタログ", () => {
   it("0件から検索語を残してブランドと予算を個別に解除できる", () => {
     render(<Home />);
+    openTab("図鑑・比較");
     const query = screen.getByRole("searchbox", { name: "ラバー検索" });
     fireEvent.change(query, { target: { value: "グレイザー" } });
     fireEvent.change(screen.getByRole("combobox", { name: "ブランド" }), {
@@ -77,6 +84,7 @@ describe("検索カタログ", () => {
 
   it("別々の検索から2件を比較し、詳細を開いても選択と検索語を保持する", async () => {
     render(<Home />);
+    openTab("図鑑・比較");
     const query = screen.getByRole("searchbox", { name: "ラバー検索" });
     fireEvent.change(query, { target: { value: "ロゼナ" } });
     fireEvent.click(
@@ -149,6 +157,7 @@ describe("診断画面の操作と旧保存データ", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(region?.hidden).toBe(false);
+    openTab("図鑑・比較");
     fireEvent.change(screen.getByRole("searchbox", { name: "ラバー検索" }), {
       target: { value: "ブルーグリップ J1" },
     });
@@ -222,10 +231,9 @@ describe("診断画面の操作と旧保存データ", () => {
       excludedDiscontinuedCount: 1,
     });
     render(<Home />);
+    openTab("お気に入り");
     const restore = screen.getByRole("button", { name: "このセットを再確認" });
-    restore.focus();
     fireEvent.click(restore);
-    expect(document.activeElement).toBe(restore);
     await waitFor(() =>
       expect(Element.prototype.scrollIntoView).toHaveBeenCalledWith({
         behavior: "auto",
@@ -408,6 +416,7 @@ describe("片面指定の画面と.v1保存", () => {
         "ロゼナ"
       )
     ).toBeTruthy();
+    openTab("図鑑・比較");
     expect(
       (
         screen.getByRole("searchbox", {
@@ -415,6 +424,7 @@ describe("片面指定の画面と.v1保存", () => {
         }) as HTMLInputElement
       ).value
     ).toBe("");
+    openTab("おすすめ診断");
     fireEvent.click(screen.getByRole("button", { name: "検索条件を消す" }));
     expect(select.options.length).toBeGreaterThan(2);
     fireEvent.change(select, { target: { value: "" } });
@@ -531,6 +541,7 @@ describe("片面指定の画面と.v1保存", () => {
         .getByRole("button", { name: "両面をおすすめ" })
         .getAttribute("aria-pressed")
     ).toBe("true");
+    openTab("お気に入り");
     fireEvent.click(screen.getByRole("button", { name: "このセットを再確認" }));
     expect(
       resultArea().getByText(/診断方法は両面おすすめに戻ります/)
@@ -546,6 +557,7 @@ describe("片面指定の画面と.v1保存", () => {
     ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "現在の提案を見る" }));
     expect(resultArea().getAllByText("おすすめ")).toHaveLength(2);
+    openTab("お気に入り");
     fireEvent.click(
       screen.getByRole("button", { name: "保存したセットを削除" })
     );
@@ -557,6 +569,7 @@ describe("片面指定の画面と.v1保存", () => {
   it("現在の推薦と同じ保存セットも再確認中は比較非表示", () => {
     render(<Home />);
     fireEvent.click(screen.getByRole("button", { name: "このセットを保存" }));
+    openTab("お気に入り");
     fireEvent.click(screen.getByRole("button", { name: "このセットを再確認" }));
     expect(resultArea().getAllByText("保存したラバー")).toHaveLength(2);
     expect(
@@ -581,25 +594,12 @@ describe("片面指定の画面と.v1保存", () => {
   });
 });
 
-describe("トップ画面の入口", () => {
-  it("h1 は1つで、ヒーローの2択が診断と検索へ誘導する", () => {
+describe("案Aワークベンチ構成とタブ切替", () => {
+  it("h1 は1つで、4タブナビと主要セクションの id が揃っている", () => {
     render(<Home />);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(
-      screen
-        .getByRole("link", { name: /おすすめを診断する/ })
-        .getAttribute("href")
-    ).toBe("#diagnose");
-    const searchLinks = screen
-      .getAllByRole("link", { name: /ラバーを探す/ })
-      .map(link => link.getAttribute("href"));
-    expect(searchLinks.every(href => href === "#catalog")).toBe(true);
-  });
-
-  it("ヘッダーのナビは3項目で、主要セクションの id が残っている", () => {
-    render(<Home />);
     const nav = screen.getByRole("banner");
-    expect(within(nav).getAllByRole("link")).toHaveLength(4); // ロゴ＋3項目
+    expect(within(nav).getAllByRole("link")).toHaveLength(5); // ロゴ＋4タブ
     for (const id of [
       "top",
       "diagnose",
@@ -611,5 +611,28 @@ describe("トップ画面の入口", () => {
     ]) {
       expect(document.getElementById(id)).not.toBeNull();
     }
+  });
+
+  it("代替候補を入れ替えて試用でき、元に戻すと初期提案へ復帰する", () => {
+    render(<Home />);
+    const initialForeName = within(
+      screen.getByRole("article", { name: "フォアのラバー" })
+    ).getByRole("heading", { level: 3 }).textContent;
+    fireEvent.click(
+      screen.getByRole("button", { name: /ほかの候補も比べる/ })
+    );
+    const swapButtons = resultArea().getAllByRole("button", { name: "入替" });
+    fireEvent.click(swapButtons[0]);
+    expect(resultArea().getByText(/候補入替中/)).toBeTruthy();
+    const swappedForeName = within(
+      screen.getByRole("article", { name: "フォアのラバー" })
+    ).getByRole("heading", { level: 3 }).textContent;
+    expect(swappedForeName).not.toBe(initialForeName);
+    fireEvent.click(resultArea().getByRole("button", { name: "元に戻す" }));
+    expect(
+      within(
+        screen.getByRole("article", { name: "フォアのラバー" })
+      ).getByRole("heading", { level: 3 }).textContent
+    ).toBe(initialForeName);
   });
 });

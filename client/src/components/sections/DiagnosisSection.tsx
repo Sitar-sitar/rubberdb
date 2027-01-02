@@ -1,6 +1,6 @@
 import type { Dispatch } from "react";
 import type { DiagnosisAction, DiagnosisState } from "@/utils/diagnosisState";
-import { ArrowDown, Hand, RotateCcw } from "lucide-react";
+import { ArrowDown, RotateCcw } from "lucide-react";
 import { useId, useMemo } from "react";
 import { type Rubber, rubbers } from "@/lib/rubberData";
 import { type Role, type Side } from "@/types/favorites";
@@ -23,16 +23,8 @@ export default function DiagnosisSection({
   dispatch: Dispatch<DiagnosisAction>;
   onInspect: (rubber: Rubber, context: DetailContext) => void;
 }) {
-  const {
-    handedness,
-    foreRole,
-    backRole,
-    level,
-    budget,
-    mode,
-    fixedRubberId,
-    fixedQuery,
-  } = diagnosis;
+  const { foreRole, backRole, level, budget, mode, fixedRubberId, fixedQuery } =
+    diagnosis;
   const fixedSide: Side = mode === "fixedBack" ? "back" : "fore";
   const fixedSideLabel = sideLabel(fixedSide);
   const fixedRubber = rubbers.find(rubber => rubber.id === fixedRubberId);
@@ -48,50 +40,23 @@ export default function DiagnosisSection({
     fixedRubber && !fixedMatches.some(r => r.id === fixedRubber.id)
       ? [fixedRubber, ...fixedMatches]
       : fixedMatches;
+
   return (
     <section
       id="diagnose"
-      className="relative mx-auto max-w-[1240px] scroll-mt-[68px] overflow-hidden px-5 py-20 [background-image:radial-gradient(rgba(8,42,89,.08)_1px,transparent_1px)] [background-size:18px_18px]"
+      aria-label="診断条件"
+      className="scroll-mt-20 space-y-4"
     >
-      <div className="grid gap-7 border-b border-[#d7e0e7] pb-8 md:grid-cols-[1fr_270px] md:items-end">
-        <div>
-          <p className="text-xs font-black tracking-[.1em] text-[#1768db]">
-            かんたん診断
+      {mode !== "both" && (
+        <div className="rounded-2xl border-2 border-[#082a59] bg-white p-4 shadow-sm">
+          <p className="text-xs font-black text-[#082a59]">
+            {fixedSideLabel}に使うラバーを指定
           </p>
-          <h2 className="mt-4 text-4xl font-black tracking-[-.055em] md:text-5xl">
-            2枚で、どんな卓球を
-            <br />
-            したいですか？
-          </h2>
-        </div>
-        <p className="text-sm leading-6 text-[#657487]">
-          フォアは得点のために、バックは次の一球のために。面ごとに役割を選ぶと、おすすめが決まります。
-        </p>
-      </div>
-      <div className="mt-8 border border-[#d6e0e7] bg-white p-5">
-        <ChoiceGroup label="診断方法">
-          <ChoiceButton
-            active={mode === "both"}
-            onClick={() => dispatch({ type: "changeMode", mode: "both" })}
-            title="両面をおすすめ"
-          />
-          <ChoiceButton
-            active={mode === "fixedFore"}
-            onClick={() => dispatch({ type: "changeMode", mode: "fixedFore" })}
-            title="フォアを指定"
-          />
-          <ChoiceButton
-            active={mode === "fixedBack"}
-            onClick={() => dispatch({ type: "changeMode", mode: "fixedBack" })}
-            title="バックを指定"
-          />
-        </ChoiceGroup>
-        {mode !== "both" && (
-          <div className="mt-5 grid min-w-0 gap-4 md:grid-cols-2">
-            <div className="min-w-0">
+          <div className="mt-3 space-y-3">
+            <div>
               <label
                 htmlFor="fixed-rubber-search"
-                className="block text-xs font-bold"
+                className="block text-xs font-bold text-[#4a5d73]"
               >
                 指定するラバーを検索
               </label>
@@ -106,35 +71,35 @@ export default function DiagnosisSection({
                   })
                 }
                 placeholder="商品名・ブランド"
-                className="mt-2 w-full min-w-0 border border-[#cbd7e0] p-3 text-sm"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[#cbd7e0] bg-[#f8fafc] px-3 text-sm"
               />
               <p
                 role="status"
                 aria-label="指定ラバーの検索結果"
                 aria-live="polite"
-                className="mt-2 text-xs text-[#657487]"
+                className="mt-1.5 text-xs text-[#52677a]"
               >
                 {fixedMatches.length}件が見つかりました
               </p>
               {fixedMatches.length === 0 && (
-                <p className="mt-2 text-xs">
+                <p className="mt-1.5 text-xs">
                   一致するラバーがありません。{" "}
                   <button
                     type="button"
                     onClick={() =>
                       dispatch({ type: "setFixedQuery", query: "" })
                     }
-                    className="underline"
+                    className="font-bold text-[#1768db] underline"
                   >
                     検索条件を消す
                   </button>
                 </p>
               )}
             </div>
-            <div className="min-w-0">
+            <div>
               <label
                 htmlFor="fixed-rubber-select"
-                className="block text-xs font-bold"
+                className="block text-xs font-bold text-[#4a5d73]"
               >
                 {fixedSideLabel}に使うラバー
               </label>
@@ -147,7 +112,7 @@ export default function DiagnosisSection({
                     rubberId: event.target.value || null,
                   })
                 }
-                className="mt-2 w-full min-w-0 border border-[#cbd7e0] bg-white p-3 text-sm"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-[#cbd7e0] bg-white px-3 text-sm font-bold"
               >
                 <option value="">ラバーを選択してください</option>
                 {fixedOptions.map(rubber => (
@@ -158,8 +123,8 @@ export default function DiagnosisSection({
                 ))}
               </select>
               {fixedRubber && (
-                <div className="mt-3 border-l-4 border-[#c7fa42] bg-[#f3f7fa] p-3 text-sm">
-                  <p className="break-words font-bold">
+                <div className="mt-3 rounded-xl border-l-4 border-[#c7fa42] bg-[#f3f7fa] p-3 text-xs">
+                  <p className="break-words font-bold text-[#082a59]">
                     指定品：{fixedRubber.brand} / {fixedRubber.name}
                   </p>
                   <button
@@ -174,7 +139,7 @@ export default function DiagnosisSection({
                         ),
                       })
                     }
-                    className="mt-2 text-xs underline"
+                    className="mt-1.5 font-bold text-[#1768db] underline"
                   >
                     指定したラバーの詳細を開く
                   </button>
@@ -182,70 +147,47 @@ export default function DiagnosisSection({
               )}
             </div>
           </div>
-        )}
-      </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-[.78fr_1.1fr_1.1fr]">
-        <QuestionPanel
-          step="01"
-          title="利き手"
-          description="構えの案内に使います。ラバーの性能に左右の差はありません。"
-        >
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            <SelectPill
-              active={handedness === "right"}
-              onClick={() =>
-                dispatch({ type: "setHandedness", handedness: "right" })
-              }
-              title="右利き"
-              icon={<Hand size={17} />}
-            />
-            <SelectPill
-              active={handedness === "left"}
-              onClick={() =>
-                dispatch({ type: "setHandedness", handedness: "left" })
-              }
-              title="左利き"
-              icon={<Hand size={17} className="-scale-x-100" />}
-            />
-          </div>
-        </QuestionPanel>
-        <QuestionPanel
-          step="02"
-          title="フォアハンド"
-          description={
-            mode === "fixedFore"
-              ? "この面の役割は説明用です。指定した製品は変わりません"
-              : "フォアで、どんな球を武器にしたいですか？"
-          }
-        >
-          <RoleGrid
-            options={foreOptions}
-            value={foreRole}
-            onChange={value =>
-              dispatch({ type: "setRole", side: "fore", role: value })
-            }
-          />
-        </QuestionPanel>
-        <QuestionPanel
-          step="03"
-          title="バックハンド"
-          description={
-            mode === "fixedBack"
-              ? "この面の役割は説明用です。指定した製品は変わりません"
-              : "バックで、何を安定させたいですか？"
-          }
-        >
-          <RoleGrid
-            options={backOptions}
-            value={backRole}
-            onChange={value =>
-              dispatch({ type: "setRole", side: "back", role: value })
-            }
-          />
-        </QuestionPanel>
-      </div>
-      <div className="mt-5 grid gap-4 border-y border-[#d7e0e7] bg-white/70 py-6 md:grid-cols-[1fr_1fr_auto] md:items-center">
-        <ChoiceGroup label="卓球の経験">
+        </div>
+      )}
+
+      <RolePanel
+        step="1"
+        title="フォアハンド"
+        dotClass="bg-[#e11d48]"
+        activeClass="border-[#e11d48] bg-[#fff1f2] ring-1 ring-[#e11d48]"
+        badge={mode === "fixedFore" ? "指定中" : undefined}
+        description={
+          mode === "fixedFore"
+            ? "この面の役割は説明用です。指定した製品は変わりません"
+            : "フォアで、どんな球を武器にしたいですか？"
+        }
+        options={foreOptions}
+        value={foreRole}
+        onChange={value =>
+          dispatch({ type: "setRole", side: "fore", role: value })
+        }
+      />
+
+      <RolePanel
+        step="2"
+        title="バックハンド"
+        dotClass="bg-[#0f172a]"
+        activeClass="border-[#0f172a] bg-[#f1f5f9] ring-1 ring-[#0f172a]"
+        badge={mode === "fixedBack" ? "指定中" : undefined}
+        description={
+          mode === "fixedBack"
+            ? "この面の役割は説明用です。指定した製品は変わりません"
+            : "バックで、何を安定させたいですか？"
+        }
+        options={backOptions}
+        value={backRole}
+        onChange={value =>
+          dispatch({ type: "setRole", side: "back", role: value })
+        }
+      />
+
+      <div className="space-y-4 rounded-2xl border border-[#d7e0e7] bg-white p-4 shadow-sm">
+        <ChoiceGroup label="卓球の経験" prefix="3.">
           <ChoiceButton
             active={level === "beginner"}
             onClick={() => dispatch({ type: "setLevel", level: "beginner" })}
@@ -257,8 +199,10 @@ export default function DiagnosisSection({
             title="試合に少し慣れてきた"
           />
         </ChoiceGroup>
+
         <ChoiceGroup
           label={mode === "both" ? "片面あたりの予算" : "おすすめする面の予算"}
+          prefix="4."
           note={
             mode === "both"
               ? "予算を指定すると、オープン価格（価格未公表）の製品は候補から除きます。"
@@ -281,134 +225,134 @@ export default function DiagnosisSection({
             title="こだわらない"
           />
         </ChoiceGroup>
-        <button
-          onClick={() => dispatch({ type: "reset" })}
-          className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-[#4a5d73] hover:text-[#082a59]"
-          type="button"
-        >
-          <RotateCcw size={14} /> 最初から選ぶ
-        </button>
-        <a
-          href="#result"
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#082a59] px-6 text-sm font-black text-white md:col-span-3 md:justify-self-start"
-        >
-          おすすめ結果を見る <ArrowDown size={16} aria-hidden="true" />
-        </a>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#e6edf3] pt-3">
+          <button
+            onClick={() => dispatch({ type: "reset" })}
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[#4a5d73] hover:text-[#082a59]"
+            type="button"
+          >
+            <RotateCcw size={14} aria-hidden="true" /> 最初から選ぶ
+          </button>
+          <a
+            href="#result"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-[#082a59] px-4 text-xs font-black text-white lg:hidden"
+          >
+            おすすめ結果を見る <ArrowDown size={15} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
 }
 
-function QuestionPanel({
+function RolePanel({
   step,
   title,
+  dotClass,
+  activeClass,
+  badge,
   description,
-  children,
+  options,
+  value,
+  onChange,
 }: {
   step: string;
   title: string;
+  dotClass: string;
+  activeClass: string;
+  badge?: string;
   description: string;
-  children: React.ReactNode;
+  options: RoleOption[];
+  value: Role;
+  onChange: (value: Role) => void;
 }) {
   const labelId = useId();
   return (
     <article
       role="group"
       aria-labelledby={labelId}
-      className="border border-[#d6e0e7] bg-white p-5"
+      className="rounded-2xl border border-[#d7e0e7] bg-white p-4 shadow-sm"
     >
-      <p className="font-mono text-[10px] font-black tracking-[.12em] text-[#1768db]">
-        STEP {step}
-      </p>
-      <h3 id={labelId} className="mt-3 text-xl font-black tracking-[-.04em]">
-        {title}
-      </h3>
-      <p className="mt-2 min-h-10 text-xs leading-5 text-[#69798a]">
-        {description}
-      </p>
-      {children}
-    </article>
-  );
-}
-
-function SelectPill({
-  active,
-  onClick,
-  title,
-  icon,
-}: {
-  active: boolean;
-  onClick: () => void;
-  title: string;
-  icon: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={`flex min-h-16 flex-col items-center justify-center gap-1 border text-xs font-black transition ${active ? "border-[#c7fa42] bg-[#c7fa42] text-[#082a59] shadow-[inset_0_-3px_0_#082a59]" : "border-[#d6e0e7] text-[#657487] hover:border-[#082a59]"}`}
-      type="button"
-    >
-      {icon}
-      {title}
-    </button>
-  );
-}
-
-function RoleGrid({
-  options,
-  value,
-  onChange,
-}: {
-  options: RoleOption[];
-  value: Role;
-  onChange: (value: Role) => void;
-}) {
-  return (
-    <div className="mt-5 grid gap-2">
-      {options.map(option => (
-        <button
-          key={option.id}
-          onClick={() => onChange(option.id)}
-          aria-pressed={value === option.id}
-          className={`border p-3 text-left transition ${value === option.id ? "border-[#c7fa42] bg-[#c7fa42] text-[#082a59] shadow-[inset_4px_0_0_#082a59]" : "border-[#d6e0e7] hover:border-[#082a59]"}`}
-          type="button"
-        >
-          <span className="font-mono text-[9px] font-black text-[#1768db]">
-            {option.number}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span
+            className={`h-2.5 w-2.5 rounded-full ${dotClass}`}
+            aria-hidden="true"
+          />
+          <span className="text-xs font-black text-[#4a5d73]">{step}.</span>
+          <h2 id={labelId} className="text-sm font-black text-[#082a59]">
+            {title}
+          </h2>
+        </div>
+        {badge && (
+          <span className="rounded-md bg-[#edf2f7] px-2 py-0.5 text-[11px] font-bold text-[#4a5d73]">
+            {badge}
           </span>
-          <strong className="mt-1 block text-sm">{option.label}</strong>
-          <small className="mt-1 block text-[10px] opacity-75">
-            {option.detail}
-          </small>
-        </button>
-      ))}
-    </div>
+        )}
+      </div>
+      <p className="mt-1 text-xs leading-5 text-[#52677a]">{description}</p>
+      <div className="mt-3 space-y-2">
+        {options.map(option => {
+          const active = value === option.id;
+          return (
+            <button
+              key={option.id}
+              onClick={() => onChange(option.id)}
+              aria-pressed={active}
+              className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition ${
+                active
+                  ? activeClass
+                  : "border-[#d7e0e7] bg-white hover:border-[#082a59]"
+              }`}
+              type="button"
+            >
+              <div>
+                <strong className="block text-sm font-black text-[#082a59]">
+                  {option.label}
+                </strong>
+                <span className="mt-0.5 block text-xs text-[#52677a]">
+                  {option.detail}
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${
+                  active
+                    ? "border-[#082a59] bg-[#082a59]"
+                    : "border-[#b6c5d4] bg-white"
+                }`}
+              >
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </article>
   );
 }
 
 function ChoiceGroup({
   label,
+  prefix,
   note,
   children,
 }: {
   label: string;
+  prefix: string;
   note?: string;
   children: React.ReactNode;
 }) {
   const labelId = useId();
   return (
     <div role="group" aria-labelledby={labelId}>
-      <p
-        id={labelId}
-        className="mb-3 font-mono text-[10px] font-black tracking-[.11em] text-[#496177]"
-      >
-        {label}
+      <p className="mb-2 text-xs font-black text-[#082a59]">
+        <span className="mr-1 text-[#4a5d73]">{prefix}</span>
+        <span id={labelId}>{label}</span>
       </p>
       <div className="flex flex-wrap gap-2">{children}</div>
-      {note && (
-        <p className="mt-2 text-[10px] leading-4 text-[#6c7a88]">{note}</p>
-      )}
+      {note && <p className="mt-2 text-xs leading-4 text-[#52677a]">{note}</p>}
     </div>
   );
 }
@@ -426,7 +370,11 @@ function ChoiceButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-11 border px-4 py-2 text-sm font-black transition ${active ? "border-[#c7fa42] bg-[#c7fa42] text-[#082a59] shadow-[inset_0_-3px_0_#082a59]" : "border-[#cbd7e0] bg-white text-[#53687b] hover:border-[#082a59]"}`}
+      className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-xs font-black transition ${
+        active
+          ? "border-[#082a59] bg-[#082a59] text-white"
+          : "border-[#cbd7e0] bg-[#f8fafc] text-[#4a5d73] hover:border-[#082a59]"
+      }`}
       type="button"
     >
       {title}
