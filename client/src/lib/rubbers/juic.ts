@@ -33,6 +33,22 @@ const rubbers: RubberEntry[] = [
     officialNote: "日本製粘着裏ソフト／硬度M",
     verifiedAt: "2026-08-25",
   },
+  {
+    id: "neo-anti",
+    name: "ネオアンチ",
+    type: "アンチ",
+    price: 3960,
+    hardness: "軟",
+    country: "日本",
+    speed: 1,
+    spin: 1,
+    control: 5,
+    styles: ["defense"],
+    suitableFor: "柔らかな打球感で相手の回転を抑え変化をつけたい人",
+    source: "https://www.juic.co.jp/view/item/000000000073",
+    officialNote: "アンチラバー／硬度S",
+    verifiedAt: "2027-01-02",
+  },
 ];
 
 export default rubbers;

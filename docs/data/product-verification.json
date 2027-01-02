@@ -4360,6 +4360,1476 @@
         ],
         "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
       }
+    },
+    {
+      "id": "sriver-el",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/05380.html"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/05380.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bugler",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00470.html"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00470.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "challenger-attack",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00180.html"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00180.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "feint-soft",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00070.html"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/00070.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "super-anti",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/05030.html"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.butterfly.co.jp/products/detail/05030.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "moristo-lp",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-43"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-43"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "do-knuckle-long-1",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-67"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-67"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "wallest",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-42"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-42"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "do-knuckle",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-33"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-33"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hammond",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-14"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.nittaku.com/products/rubbers/post-14"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hybrid-mk-pro",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hybrid-k1j",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "evolution-fxp",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "evolution-mxs",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "evolution-els",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "evolution-fxs",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "quantum-x-pro",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式一覧の共通注記にドイツ製との記載があるが、当該製品単位の明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://tibhar-japan.com/rubber/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "jekyll-c550",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "jekyll-c525",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "jekyll-h525",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "vega-pro-h",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "vega-asia-h",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "vega-europe-h",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://m.xiom.jp/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dna-hybrid-xh",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/2353"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/2353"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dna-platinum-xh",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1437"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1437"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dna-platinum-h",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1440"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1440"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dna-platinum-m",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1443"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://stigasports.jp/products/1443"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluegrip-c2",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluegrip-s1",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluegrip-s2",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluefire-m1",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluefire-m2",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "acuda-s1",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品一覧を確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.donic.jp/home/catalogue.php?pg=Catalogue"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hexer-powergrip",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-powergripjp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-powergripjp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hexer-grip",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-gripjp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-gripjp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hexer-powergrip-sfx",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-powergrip-sfxjp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-powergrip-sfxjp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hexer-grip-sfx",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-grip-sfxjp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hexer-grip-sfxjp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "gtt-45",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/gtt-45jp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/gtt-45jp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "gtt-40",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/gtt-40jp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/gtt-40jp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hy-q-48",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hy-q-48jp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hy-q-48jp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hy-q-42",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hy-q-42jp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/hy-q-42jp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "rasanter-r42",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/rasanter-r42jp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/rasanter-r42jp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "blowfish",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/blowfishjp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.andro.de/ja/blowfishjp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-agr",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-agr-table-tennis-rubber"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-agr-table-tennis-rubber"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-acc",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-acc-table-tennis-rubber"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-acc-table-tennis-rubber"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-cmd",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-cmd"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-cmd"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-zgr",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-zgr"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-zgr"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-zgx",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-zgx"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-zgx"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "dynaryz-inferno",
+      "country": {
+        "status": "confirmed",
+        "value": "ドイツ",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-inferno"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://joola.co.jp/products/dynaryz-inferno"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "neo-anti",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.juic.co.jp/view/item/000000000073"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://www.juic.co.jp/view/item/000000000073"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q-power",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRTA986219/"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRTA986219/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q-quality",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2990917/"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2990917/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q1",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2910917/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2910917/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q5",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8950917/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8950917/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q4",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8940917/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8940917/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-q3",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8936217/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT8936217/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-booster-jp",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2120921/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2120921/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "mizuno-unison-plus",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2010917/"
+        ],
+        "note": "公式製品ページを確認したが、当該製品単位の製造国の明記を確認できなかったため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://jpn.mizuno.com/ec/g/g83JRT2010917/"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "attack-8-m",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/1_no_6153.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/1_no_6153.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "attack-8-l",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/2_no_6153.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/2_no_6153.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "attack-8-nt-l",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/28_no_6143.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/28_no_6143.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "attack-3-m",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/18_no_6150.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/18_no_6150.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "attack-3-l",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/19_no_6150.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/omote/19_no_6150.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "twister",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/tubudaka/1_no_5950.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/tubudaka/1_no_5950.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "new-anti-spin",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/9_no_4601_4701.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/9_no_4601_4701.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "vector-45",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/2_no_8950.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/2_no_8950.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "hikari-sr7-42",
+      "country": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/11_no_4152.html"
+        ],
+        "note": "公式一覧ページに日本製との共通注記があるが、当該製品個別ページでの明記を確認できないため未確認とした。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://armstrong.tokyo.jp/product/rubber/kousiki/ura/11_no_4152.html"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "redmonkey",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/redmonkey"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/redmonkey"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "redmonkey-spin",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/redmonkey-spin-tanpin-lp"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/redmonkey-spin-tanpin-lp"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
+    },
+    {
+      "id": "bluefox",
+      "country": {
+        "status": "confirmed",
+        "value": "日本",
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/bluefox-tanpin"
+        ],
+        "note": "対象製品の公式仕様に記載された製造国を確認。部材や比較対象の製造国からの推測ではない。"
+      },
+      "discontinued": {
+        "status": "unconfirmed",
+        "value": null,
+        "checkedAt": "2027-01-02",
+        "sources": [
+          "https://rallys-store.com/products/bluefox-tanpin"
+        ],
+        "note": "公式製品情報に製品全体の生産終了告知は確認できなかった。掲載継続を現行品の保証とは扱わない。"
+      }
     }
   ]
 }

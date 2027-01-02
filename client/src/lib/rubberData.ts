@@ -16,6 +16,9 @@ import donic from "@/lib/rubbers/donic";
 import andro from "@/lib/rubbers/andro";
 import joola from "@/lib/rubbers/joola";
 import juic from "@/lib/rubbers/juic";
+import mizuno from "@/lib/rubbers/mizuno";
+import armstrong from "@/lib/rubbers/armstrong";
+import rallys from "@/lib/rubbers/rallys";
 import type { Rubber, RubberEntry } from "@/types/rubber";
 
 export { sources } from "@/lib/brands";
@@ -38,6 +41,9 @@ export const rubbers: Rubber[] = [
   ...withBrand("andro", andro),
   ...withBrand("JOOLA", joola),
   ...withBrand("JUIC", juic),
+  ...withBrand("Mizuno", mizuno),
+  ...withBrand("ARMSTRONG", armstrong),
+  ...withBrand("Rallys", rallys),
 ];
 
 /** 中国製ラバーガイドで固定表示する製品ID。実在チェックは tests/unit/rubberData.test.ts で担保する。 */
