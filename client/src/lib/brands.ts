@@ -82,6 +82,27 @@ export const brands = [
     sourceUrl: "https://www.juic.co.jp/view/category/ct65",
     hosts: ["www.juic.co.jp"],
   },
+  {
+    id: "Mizuno",
+    tint: "bg-[#ebf3ff] text-[#1d4e89]",
+    sourceName: "Mizuno 卓球ラバー製品情報",
+    sourceUrl: "https://jpn.mizuno.com/ec/search/r_s-tabletennis-rubber/",
+    hosts: ["jpn.mizuno.com"],
+  },
+  {
+    id: "ARMSTRONG",
+    tint: "bg-[#fff3e6] text-[#9a4b14]",
+    sourceName: "ARMSTRONG ラバー商品一覧",
+    sourceUrl: "https://armstrong.tokyo.jp/product_rubber.html",
+    hosts: ["armstrong.tokyo.jp"],
+  },
+  {
+    id: "Rallys",
+    tint: "bg-[#fdefee] text-[#b42c2c]",
+    sourceName: "Rallys Store ラバー製品情報",
+    sourceUrl: "https://rallys-store.com/products/redmonkey",
+    hosts: ["rallys-store.com"],
+  },
 ] as const;
 
 export type BrandId = (typeof brands)[number]["id"];
